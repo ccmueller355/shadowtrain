@@ -1,3 +1,14 @@
+## v0.1.5 — 2026-11-28
+
+### Changed
+
+- **Dependencies (Dependabot & Expo SDK 58)**:
+  - Bumped `expo-splash-screen` (`~58.0.12` → `~58.0.14`) and `jest-expo` (`~58.0.14` → `~58.0.15`) (#58, #59).
+  - Applied Expo SDK 58 patch updates for `expo-dev-client` (`~58.0.21` → `~58.0.22`) and `expo-file-system` (`~58.0.14` → `~58.0.15`) to satisfy `expo-doctor`.
+  - Bumped `zustand` (`^5.0.16` → `^5.1.0`), `vue` (`^3.5.45` → `^3.5.46`), and `prettier` (`^3.9.10` → `^3.10.1`) (#60, #61, #62).
+  - Bumped GitHub Actions in `.github/workflows/android-build.yml`: `actions/setup-java` (`v5` → `v6`), `gradle/actions/setup-gradle` (`v4` → `v6`), and `actions/upload-artifact` (`v4` → `v7`) (#55, #56, #57).
+  - Bumped Android `versionCode` to `5`.
+
 ## v0.1.4 — 2026-11-21
 
 ### Changed
