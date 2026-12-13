@@ -1,3 +1,18 @@
+## v0.2.0 — 2026-12-13
+
+### Added
+
+- **Dual Human Physical Adepts (`350 ¥` each)**: Added `human-adept-m` (**Kenji "Kuzushi" Sato**) and `human-adept-f` (**Hana "Ukemi" Takahashi**) with full-body `765×1024` WebP portraits, distinct CyberRig skins/head glyphs (`'headband'` & `'bun-ribbon'`), and custom TTS voice profiles (#65).
+- **Judo Mat Armor 20m Cycles & Active Mobility (`judo-mat-armor`)**: Added `'martial'` program category with 4 workouts (Full 20m Rings + 12kg KB + Grippers, Mat-Eve Grip-Safe 20m, 15m Minimal Floor & Towel, and 10m Active Mobility Flow) plus 13 curated Judo strength & mobility seed exercises (#65).
+- **48h Mat-Day Grip-Fatigue Guard (`src/engine/disciplines.ts`)**: Added Settings discipline selector (`General Deck` / `Judo // Mat Armor`) & weekly dojo mat-day toggles that automatically swap heavy gripper/forearm work inside 48h while preserving mobility/stretching release (#65).
+- **1-Tap Pre-Flex & Post-Flex Mobility in Session Logger**: Added `OPTIONAL PRE-FLEX // DYNAMIC PRIMER` (`prependWarmupWorkout` with `isWarmup: true`) and discipline-prioritized `judo-pre-flex` & `judo-post-flex` blocks (#65).
+
+### Fixed
+
+- **Additive Exercise Seed Sync**: Updated `seedExercisesIfEmpty()` so existing installs receive newly added seed exercises automatically on upgrade (#65).
+- **Stale IDs & Rig Labels**: Fixed 6 stale exercise IDs in `plan.ts`/`trainers.ts` and swapped `orc-merc`/`human-soldier` CyberRig labels (#65).
+- Bumped Android `versionCode` to `7`.
+
 ## v0.1.6 — 2026-12-12
 
 ### Changed
