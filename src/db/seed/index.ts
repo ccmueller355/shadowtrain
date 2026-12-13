@@ -1,7 +1,7 @@
 // ─── [ NEURAL DECK v5.1 $ AI::GENERATED ] ───
 import { DifficultyTier, Equipment, Exercise, TrackingType } from '../../types';
 import { DatabaseClient } from '../migrations';
-import { countExercises, upsertExercises } from '../repositories/exerciseRepo';
+import { countExercises, listExercises, upsertExercises } from '../repositories/exerciseRepo';
 import { defaultWriteQueue, WriteQueue } from '../writeQueue';
 import coreKitRaw from './core-kit-exercises.json';
 import publicDatasetRaw from './public-exercises.json';
@@ -77,8 +77,9 @@ export interface SeedResult {
 }
 
 /**
- * Seeds the SQLite `exercises` table at app bootstrap ONLY if it is empty (idempotent).
- * When `force` is true, performs an additive upsert of all seed exercises.
+ * Seeds the SQLite `exercises` table at app bootstrap (idempotent).
+ * Existing installs automatically receive any newly added seed exercises via additive upsert.
+ * When `force` is true, upserts all seed exercises.
  */
 export async function seedExercisesIfEmpty(
   db: DatabaseClient,
@@ -86,11 +87,20 @@ export async function seedExercisesIfEmpty(
   options?: { force?: boolean; queue?: WriteQueue },
 ): Promise<SeedResult> {
   const existingCount = await countExercises(db);
-  if (existingCount > 0 && !options?.force) {
+  if (existingCount === 0 || options?.force) {
+    await upsertExercises(db, exercises, options?.queue ?? defaultWriteQueue);
+    const totalCount = await countExercises(db);
+    return { seeded: true, totalCount };
+  }
+
+  const existing = await listExercises(db);
+  const existingIds = new Set(existing.map((e) => e.id));
+  const missing = exercises.filter((ex) => !existingIds.has(ex.id));
+  if (missing.length === 0) {
     return { seeded: false, totalCount: existingCount };
   }
 
-  await upsertExercises(db, exercises, options?.queue ?? defaultWriteQueue);
+  await upsertExercises(db, missing, options?.queue ?? defaultWriteQueue);
   const totalCount = await countExercises(db);
   return { seeded: true, totalCount };
 }

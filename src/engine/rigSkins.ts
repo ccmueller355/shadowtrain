@@ -1,7 +1,8 @@
 // ─── [ NEURAL DECK v5.1 $ AI::GENERATED ] ───
 import { TrainerId } from '../types';
 
-export type RigHeadShape = 'visor' | 'horns' | 'cyber-bob' | 'helmet' | 'hood' | 'crown';
+export type RigHeadShape =
+  'visor' | 'horns' | 'cyber-bob' | 'helmet' | 'hood' | 'crown' | 'headband' | 'bun-ribbon';
 
 export interface RigSkin {
   id: TrainerId;
@@ -31,7 +32,7 @@ export const RIG_SKINS: Record<TrainerId, RigSkin> = {
   },
   'orc-merc': {
     id: 'orc-merc',
-    label: 'MARCUS VANCE // ORC MERC',
+    label: 'KAELEN "TUSK" // ORC MERC',
     limbColor: '#ef4444',
     jointColor: '#fbbf24',
     glowColor: 'rgba(239, 68, 68, 0.35)',
@@ -55,7 +56,7 @@ export const RIG_SKINS: Record<TrainerId, RigSkin> = {
   },
   'human-soldier': {
     id: 'human-soldier',
-    label: 'KAELEN // TITAN PIT',
+    label: 'MARCUS // VANGUARD',
     limbColor: '#f59e0b',
     jointColor: '#fef3c7',
     glowColor: 'rgba(245, 158, 11, 0.35)',
@@ -87,6 +88,30 @@ export const RIG_SKINS: Record<TrainerId, RigSkin> = {
     limbWidth: 3.8,
     jointRadius: 4,
     headShape: 'crown',
+    shoulderArmor: false,
+  },
+  'human-adept-m': {
+    id: 'human-adept-m',
+    label: 'KENJI // KUZUSHI',
+    limbColor: '#14b8a6',
+    jointColor: '#99f6e4',
+    glowColor: 'rgba(20, 184, 166, 0.35)',
+    accentColor: '#0d9488',
+    limbWidth: 4.8,
+    jointRadius: 4.2,
+    headShape: 'headband',
+    shoulderArmor: false,
+  },
+  'human-adept-f': {
+    id: 'human-adept-f',
+    label: 'HANA // UKEMI',
+    limbColor: '#06b6d4',
+    jointColor: '#a5f3fc',
+    glowColor: 'rgba(6, 182, 212, 0.35)',
+    accentColor: '#0891b2',
+    limbWidth: 4.0,
+    jointRadius: 4.0,
+    headShape: 'bun-ribbon',
     shoulderArmor: false,
   },
 };

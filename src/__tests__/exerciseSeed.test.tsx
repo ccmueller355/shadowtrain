@@ -99,10 +99,10 @@ describe('M2 Exercise Seed, Import Script, Store & Equipment Picker', () => {
   });
 
   describe('Seed Dataset & import-exercises.ts', () => {
-    it('contains all 42 core-kit movements across all 6 personal kit categories plus public gym dataset', () => {
-      expect(CORE_KIT_EXERCISES.length).toBe(42);
+    it('contains all 51 core-kit movements across all 6 personal kit categories plus public gym dataset', () => {
+      expect(CORE_KIT_EXERCISES.length).toBe(51);
       expect(PUBLIC_DATASET_EXERCISES.length).toBe(8);
-      expect(DEFAULT_SEED_EXERCISES.length).toBe(50);
+      expect(DEFAULT_SEED_EXERCISES.length).toBe(59);
 
       const coreEquipment = new Set(CORE_KIT_EXERCISES.map((e) => e.equipment));
       expect([...coreEquipment].sort()).toEqual([
@@ -155,18 +155,23 @@ describe('M2 Exercise Seed, Import Script, Store & Equipment Picker', () => {
       expect(merged[0].name).toBe('Curated Core Swing');
     });
 
-    it('seeds SQLite idempotently on first run and supports force re-import', async () => {
+    it('seeds SQLite idempotently on first run, additively upserts missing entries, and supports force re-import', async () => {
       const fakeDb = new SeedFakeDb();
       await initDatabase('test.db', fakeDb);
 
       const firstSeed = await importExercises();
-      expect(firstSeed).toEqual({ seeded: true, totalCount: 50 });
+      expect(firstSeed).toEqual({ seeded: true, totalCount: 59 });
 
       const secondSeed = await seedExercisesIfEmpty(fakeDb);
-      expect(secondSeed).toEqual({ seeded: false, totalCount: 50 });
+      expect(secondSeed).toEqual({ seeded: false, totalCount: 59 });
+
+      // Simulate upgrading an existing DB that is missing a newly added exercise
+      fakeDb.exercises.delete('bw-shrimping-ukemi');
+      const upgradeSeed = await seedExercisesIfEmpty(fakeDb);
+      expect(upgradeSeed).toEqual({ seeded: true, totalCount: 59 });
 
       const forcedSeed = await importExercises(fakeDb, { force: true });
-      expect(forcedSeed).toEqual({ seeded: true, totalCount: 50 });
+      expect(forcedSeed).toEqual({ seeded: true, totalCount: 59 });
     });
   });
 
@@ -174,28 +179,28 @@ describe('M2 Exercise Seed, Import Script, Store & Equipment Picker', () => {
     it('hydrates exercises from SQLite and filters by equipment, muscle, and search query', async () => {
       const fakeDb = new SeedFakeDb();
       const loaded = await useExerciseStore.getState().hydrateFromDb(fakeDb);
-      expect(loaded).toHaveLength(50);
+      expect(loaded).toHaveLength(59);
       expect(useExerciseStore.getState().hydrated).toBe(true);
 
       // Filter by default personal kit (excludes barbell/dumbbell/cable/machine/bands)
       const kitOnly = filterExercises(loaded, {
         availableEquipment: DEFAULT_PROFILE.availableEquipment,
       });
-      expect(kitOnly).toHaveLength(42);
+      expect(kitOnly).toHaveLength(51);
 
       // Show all equipment
       const allGear = filterExercises(loaded, {
         availableEquipment: DEFAULT_PROFILE.availableEquipment,
         showAllEquipment: true,
       });
-      expect(allGear).toHaveLength(50);
+      expect(allGear).toHaveLength(59);
 
       // Filter by secondary muscle match and equipment search
       const obliquesMatches = filterExercises(loaded, {
         availableEquipment: DEFAULT_PROFILE.availableEquipment,
         selectedMuscle: 'obliques',
       });
-      expect(obliquesMatches.map((e) => e.id)).toEqual(['kb-swing-one-arm']);
+      expect(obliquesMatches.map((e) => e.id)).toContain('kb-swing-one-arm');
 
       const equipQueryMatches = filterExercises(loaded, {
         availableEquipment: DEFAULT_PROFILE.availableEquipment,
@@ -210,23 +215,23 @@ describe('M2 Exercise Seed, Import Script, Store & Equipment Picker', () => {
       const onSelectExercise = jest.fn();
       render(<ExercisesScreen onSelectExercise={onSelectExercise} />);
 
-      // Default personal kit = 42 exercises
-      expect(screen.getByText('SHOWING 42 MOVEMENTS')).toBeTruthy();
+      // Default personal kit = 51 exercises
+      expect(screen.getByText('SHOWING 51 MOVEMENTS')).toBeTruthy();
       expect(screen.getByText('Two-Hand Kettlebell Swing')).toBeTruthy();
       expect(screen.queryByText('Barbell Back Squat')).toBeNull();
 
-      // Toggle Show All Equipment -> 50 exercises
+      // Toggle Show All Equipment -> 59 exercises
       fireEvent.press(screen.getByTestId('toggle-show-all-equipment'));
-      expect(screen.getByText('SHOWING 50 MOVEMENTS')).toBeTruthy();
+      expect(screen.getByText('SHOWING 59 MOVEMENTS')).toBeTruthy();
       expect(screen.getByText('Barbell Back Squat')).toBeTruthy();
 
-      // Filter to Kettlebell only -> 9 KB exercises
+      // Filter to Kettlebell only -> 12 KB exercises
       fireEvent.press(screen.getByTestId('equip-filter-kettlebell'));
-      expect(screen.getByText('SHOWING 9 MOVEMENTS')).toBeTruthy();
+      expect(screen.getByText('SHOWING 12 MOVEMENTS')).toBeTruthy();
 
-      // Tap ALL GEAR chip -> back to 50
+      // Tap ALL GEAR chip -> back to 59
       fireEvent.press(screen.getByTestId('equip-filter-all'));
-      expect(screen.getByText('SHOWING 50 MOVEMENTS')).toBeTruthy();
+      expect(screen.getByText('SHOWING 59 MOVEMENTS')).toBeTruthy();
 
       // Filter by muscle chip (forearms)
       fireEvent.press(screen.getByTestId('muscle-filter-forearms'));
@@ -256,7 +261,7 @@ describe('M2 Exercise Seed, Import Script, Store & Equipment Picker', () => {
       act(() => {
         useExerciseStore.getState().resetFilters();
       });
-      expect(screen.getByText('SHOWING 42 MOVEMENTS')).toBeTruthy();
+      expect(screen.getByText('SHOWING 51 MOVEMENTS')).toBeTruthy();
     });
 
     it('renders Exercise Detail view with specialist coach card and bundled start/end poses when unlocked', () => {

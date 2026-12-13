@@ -1,5 +1,6 @@
 // ─── [ NEURAL DECK v5.1 $ AI::GENERATED ] ───
 import { Exercise, Profile, Session, SessionDuration, SetRecord, TrainerId } from '../types';
+import { evaluateMatDayGuard, getDisciplineProfile, isExerciseGuarded } from './disciplines';
 import { formatSuggestionChip, Suggestion, suggestNext } from './suggest';
 import { getTrainerById } from './trainers';
 
@@ -16,6 +17,8 @@ export interface PlannedWorkout {
   variantLabel: string;
   adaptationMode: PlanAdaptationMode;
   reasonChip: string;
+  matGuardActive?: boolean;
+  matGuardLabel?: string;
   items: PlannedExerciseItem[];
 }
 
@@ -31,13 +34,13 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 const TRAINER_VARIANTS: Record<TrainerId, string[][]> = {
   'orc-merc': [
-    ['kb-swing-two-hand', 'kb-clean-and-press', 'kb-goblet-squat', 'gripper-crush-rep'],
-    ['kb-front-rack-squat', 'kb-row-one-arm', 'kb-halo', 'gripper-pinch-press'],
+    ['kb-swing-two-hand', 'kb-clean-and-press', 'kb-goblet-squat', 'grip-crush-rep'],
+    ['kb-front-rack-squat', 'kb-row-one-arm', 'kb-halo', 'grip-pinch-press'],
     ['kb-swing-one-arm', 'bw-push-up', 'rope-basic-bounce', 'stretch-90-90-hip'],
   ],
   'human-decker': [
     ['kb-swing-one-arm', 'rope-boxer-step', 'bw-hollow-body-hold', 'bw-diamond-push-up'],
-    ['rope-double-under', 'kb-goblet-squat', 'bw-hanging-leg-raise', 'stretch-couch'],
+    ['rope-double-unders', 'kb-goblet-squat', 'bw-leg-raise', 'stretch-couch'],
     ['rope-basic-bounce', 'bw-plank', 'stretch-90-90-hip', 'stretch-pike-hamstring'],
   ],
   'human-soldier': [
@@ -46,14 +49,29 @@ const TRAINER_VARIANTS: Record<TrainerId, string[][]> = {
     ['kb-halo', 'ring-face-pull', 'bw-plank', 'stretch-deep-squat-pry'],
   ],
   'elf-mage': [
-    ['kb-turkish-get-up', 'kb-halo', 'stretch-90-90-hip', 'stretch-cossack-squat'],
-    ['stretch-deep-squat-pry', 'stretch-thoracic-bridge', 'kb-goblet-squat', 'bw-hollow-body-hold'],
+    ['kb-turkish-get-up', 'kb-halo', 'stretch-90-90-hip', 'stretch-cossack-hold'],
+    ['stretch-deep-squat-pry', 'stretch-thoracic-hang', 'kb-goblet-squat', 'bw-hollow-body-hold'],
     ['stretch-pike-hamstring', 'stretch-couch', 'kb-halo', 'ring-support-hold'],
   ],
   'elf-wraith': [
     ['ring-dip', 'ring-pull-up', 'ring-l-sit-hold', 'bw-pistol-squat'],
     ['ring-push-up', 'ring-row', 'ring-rollout', 'bw-pike-push-up'],
-    ['ring-support-hold', 'bw-squat', 'rope-boxer-step', 'stretch-cossack-squat'],
+    ['ring-support-hold', 'bw-squat', 'rope-boxer-step', 'stretch-cossack-hold'],
+  ],
+  'human-adept-m': [
+    ['ring-dead-hang-scap-pull', 'ring-row', 'kb-split-squat-pass', 'grip-overcrush-hold'],
+    ['kb-halo', 'kb-single-leg-rdl', 'bw-shrimping-ukemi', 'kb-plank-pull-through'],
+    ['kb-halo', 'bw-shrimping-ukemi', 'bw-single-leg-calf-raise', 'stretch-90-90-hip'],
+  ],
+  'human-adept-f': [
+    ['bw-shrimping-ukemi', 'kb-single-leg-rdl', 'ring-support-hold', 'bw-technical-stand-up'],
+    [
+      'ring-dead-hang-scap-pull',
+      'kb-split-squat-pass',
+      'kb-plank-pull-through',
+      'grip-eccentric-negative',
+    ],
+    ['kb-halo', 'bw-single-leg-calf-raise', 'stretch-90-90-hip', 'stretch-thread-needle'],
   ],
   'drone-unit-0': [
     ['bw-push-up', 'bw-squat', 'bw-plank', 'stretch-deep-squat-pry'],
@@ -136,11 +154,38 @@ export function generateAdaptivePlan(options: {
     }
   }
 
-  const variants = TRAINER_VARIANTS[trainer.id];
+  const variants =
+    (trainer.id === 'human-adept-m' || trainer.id === 'human-adept-f') &&
+    getDisciplineProfile(profile.activeDiscipline).adaptiveVariants.length > 0 &&
+    trainer.id === 'human-adept-m'
+      ? getDisciplineProfile(profile.activeDiscipline).adaptiveVariants
+      : TRAINER_VARIANTS[trainer.id];
   const activeVariantIdx = (baseVariantIdx + Math.max(0, refreshIndex)) % variants.length;
   const candidateIds = variants[activeVariantIdx];
+  const matGuard = evaluateMatDayGuard(profile, nowMs);
 
   const selectedExercises: Exercise[] = [];
+  const pushWithMatGuard = (candidate: Exercise) => {
+    if (!isExerciseGuarded(candidate, matGuard)) {
+      if (!selectedExercises.some((s) => s.id === candidate.id)) {
+        selectedExercises.push(candidate);
+      }
+      return;
+    }
+    const substitute = matGuard.substitutes
+      .map((subId) => exerciseMap.get(subId))
+      .find(
+        (sub): sub is Exercise =>
+          !!sub &&
+          availableSet.has(sub.equipment) &&
+          !isExerciseGuarded(sub, matGuard) &&
+          !selectedExercises.some((s) => s.id === sub.id),
+      );
+    if (substitute) {
+      selectedExercises.push(substitute);
+    }
+  };
+
   for (const id of candidateIds) {
     const ex = exerciseMap.get(id);
     if (!ex) continue;
@@ -155,18 +200,20 @@ export function generateAdaptivePlan(options: {
     ) {
       const upgraded = exerciseMap.get(ex.nextProgressionId);
       if (upgraded && availableSet.has(upgraded.equipment)) {
-        selectedExercises.push(upgraded);
+        pushWithMatGuard(upgraded);
         continue;
       }
     }
 
     if (availableSet.has(ex.equipment)) {
-      selectedExercises.push(ex);
+      pushWithMatGuard(ex);
     }
   }
 
   if (selectedExercises.length === 0) {
-    const fallback = exercises.filter((e) => availableSet.has(e.equipment)).slice(0, 3);
+    const fallback = exercises
+      .filter((e) => availableSet.has(e.equipment) && !isExerciseGuarded(e, matGuard))
+      .slice(0, 3);
     selectedExercises.push(...fallback);
   }
 
@@ -175,7 +222,10 @@ export function generateAdaptivePlan(options: {
     finalExercises = selectedExercises.slice(0, 2);
   } else if (durationMode === 'beast') {
     const extra = exercises.filter(
-      (e) => availableSet.has(e.equipment) && !selectedExercises.some((s) => s.id === e.id),
+      (e) =>
+        availableSet.has(e.equipment) &&
+        !isExerciseGuarded(e, matGuard) &&
+        !selectedExercises.some((s) => s.id === e.id),
     );
     finalExercises = [...selectedExercises, ...extra].slice(0, 5);
   }
@@ -205,9 +255,10 @@ export function generateAdaptivePlan(options: {
   });
 
   const durationSuffix = ` // ${durationMode.toUpperCase()} (${finalExercises.length} MOVES) · ${targetDays}D/WK`;
+  const guardSuffix = matGuard.active && matGuard.label ? ` // ${matGuard.label}` : '';
   const formattedReasonChip = reasonChip.includes(durationMode.toUpperCase())
-    ? reasonChip
-    : `${reasonChip}${durationSuffix}`;
+    ? `${reasonChip}${guardSuffix}`
+    : `${reasonChip}${durationSuffix}${guardSuffix}`;
 
   const variantLabel = VARIANT_LABELS[activeVariantIdx] ?? 'CUSTOM SPLIT';
 
@@ -216,6 +267,8 @@ export function generateAdaptivePlan(options: {
     variantLabel,
     adaptationMode,
     reasonChip: formattedReasonChip,
+    matGuardActive: matGuard.active,
+    matGuardLabel: matGuard.label,
     items,
   };
 }

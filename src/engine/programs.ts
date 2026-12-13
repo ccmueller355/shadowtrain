@@ -1,9 +1,11 @@
 // ─── [ NEURAL DECK v5.1 $ AI::GENERATED ] ───
-import { Entry, Exercise, Profile, SetRecord } from '../types';
+import { DisciplineId, Entry, Exercise, Profile, SetRecord, TrainerId } from '../types';
+import { evaluateMatDayGuard, isExerciseGuarded } from './disciplines';
 import { PlannedWorkout } from './plan';
 import { formatSuggestionChip, Suggestion } from './suggest';
 
-export type ProgramCategory = 'kettlebell' | 'calisthenics' | 'hybrid' | 'rings' | 'mobility';
+export type ProgramCategory =
+  'kettlebell' | 'calisthenics' | 'hybrid' | 'rings' | 'mobility' | 'martial';
 
 export interface ProgramExerciseTarget {
   exerciseId: string;
@@ -36,6 +38,9 @@ export interface CultProgram {
   difficulty: 'novice' | 'intermediate' | 'advanced';
   description: string;
   badge: string;
+  discipline?: DisciplineId;
+  estimatedMinutes?: number;
+  trainerId?: TrainerId;
   workouts: ProgramWorkout[];
 }
 
@@ -503,6 +508,189 @@ export const CULT_PROGRAMS: CultProgram[] = [
       },
     ],
   },
+  {
+    id: 'judo-mat-armor',
+    name: 'JUDO // MAT ARMOR 20',
+    cultOrigin: 'Kuzushi & Ukemi // Tatami Prehab Protocol',
+    category: 'martial',
+    difficulty: 'novice',
+    badge: 'MARTIAL PREHAB // 48H GRIP GUARD',
+    discipline: 'judo',
+    estimatedMinutes: 20,
+    trainerId: 'human-adept-m',
+    description:
+      'Compact 20-minute home hardware maintenance for 1x/week mat practitioners: ring scapular armor, 12kg kettlebell rotational stability, ukemi breakfall priming, and conditional Gi-grip loading.',
+    workouts: [
+      {
+        id: 'judo-20m-full',
+        title: 'JUDO · 20M RINGS + 12KG KB + GRIP',
+        subtitle: '6m Rings + 8m 12kg KB + 6m Floor & Grippers (use >=48h before dojo)',
+        recommendedTimerMode: 'rounds',
+        timerConfig: {
+          workSec: 45,
+          restSec: 30,
+          rounds: 8,
+        },
+        targets: [
+          {
+            exerciseId: 'ring-dead-hang-scap-pull',
+            sets: 2,
+            reps: 10,
+            isWarmup: true,
+            notes: 'Hold 2s scapular depression; finish with 15s passive hang',
+          },
+          {
+            exerciseId: 'ring-row',
+            sets: 3,
+            reps: 10,
+            notes: 'Gi-grip focus: bias ring & little finger, 1s squeeze at chest',
+          },
+          {
+            exerciseId: 'ring-support-hold',
+            sets: 2,
+            durationSec: 20,
+            notes: 'Turn rings slightly out, shoulders packed down',
+          },
+          {
+            exerciseId: 'kb-halo',
+            sets: 2,
+            reps: 10,
+            isWarmup: true,
+            notes: '5 clockwise + 5 counter-clockwise with braced ribs',
+          },
+          {
+            exerciseId: 'kb-split-squat-pass',
+            sets: 2,
+            reps: 10,
+            notes: '12kg figure-8 pass under front thigh; 10 passes per lead leg',
+          },
+          {
+            exerciseId: 'kb-single-leg-rdl',
+            sets: 2,
+            reps: 8,
+            notes: '6-8 per leg; protects hamstrings & ankles against Ashi-waza',
+          },
+          {
+            exerciseId: 'bw-shrimping-ukemi',
+            sets: 2,
+            durationSec: 45,
+            notes: '10 Ebi hip-escapes + 5 slow tucked-chin backward rolls',
+          },
+          {
+            exerciseId: 'kb-plank-pull-through',
+            sets: 2,
+            reps: 10,
+            notes: 'Slow anti-rotation drag across under torso',
+          },
+          {
+            exerciseId: 'grip-overcrush-hold',
+            sets: 3,
+            durationSec: 15,
+            notes: 'Gi simulation: seat deep in palm, squeeze with ring & pinky',
+          },
+          {
+            exerciseId: 'grip-eccentric-negative',
+            sets: 2,
+            reps: 6,
+            notes: 'Two-hand close, 3-4s slow single-hand eccentric release',
+          },
+        ],
+      },
+      {
+        id: 'judo-20m-mat-eve',
+        title: 'JUDO · MAT-EVE PREHAB (GRIP-SAFE)',
+        subtitle: 'Safe inside 48h of dojo night — zero forearm burnout',
+        recommendedTimerMode: 'rounds',
+        timerConfig: {
+          workSec: 40,
+          restSec: 25,
+          rounds: 6,
+        },
+        targets: [
+          {
+            exerciseId: 'kb-halo',
+            sets: 2,
+            reps: 10,
+            isWarmup: true,
+            notes: 'Warm neck and rotator cuff without gripping hard',
+          },
+          {
+            exerciseId: 'ring-support-hold',
+            sets: 2,
+            durationSec: 20,
+            notes: 'Straight-arm joint alignment',
+          },
+          {
+            exerciseId: 'kb-split-squat-pass',
+            sets: 2,
+            reps: 8,
+            notes: 'Light rotational stance stability',
+          },
+          {
+            exerciseId: 'kb-single-leg-rdl',
+            sets: 2,
+            reps: 6,
+            notes: 'Smooth eccentric hinge control',
+          },
+          {
+            exerciseId: 'bw-shrimping-ukemi',
+            sets: 2,
+            durationSec: 45,
+            notes: 'Keep breakfall & hip-escape reflexes sharp',
+          },
+          {
+            exerciseId: 'stretch-90-90-hip',
+            sets: 2,
+            durationSec: 45,
+            notes: 'Hip capsule decompression before mat day',
+          },
+        ],
+      },
+      {
+        id: 'judo-15m-living-room',
+        title: 'JUDO · 15M MINIMAL FLOOR & TOWEL',
+        subtitle: 'Bodyweight + optional ring/towel row when short on time',
+        recommendedTimerMode: 'rest',
+        timerConfig: {
+          workSec: 0,
+          restSec: 45,
+          rounds: 5,
+        },
+        targets: [
+          {
+            exerciseId: 'bw-single-leg-calf-raise',
+            sets: 2,
+            reps: 12,
+            notes: 'Slow tempo per side to fortify ankle stability',
+          },
+          {
+            exerciseId: 'bw-shrimping-ukemi',
+            sets: 2,
+            durationSec: 45,
+            notes: '10 Ebi + 5 tucked-chin back rolls on carpet',
+          },
+          {
+            exerciseId: 'bw-technical-stand-up',
+            sets: 2,
+            reps: 10,
+            notes: '5 per side into balanced fighting stance',
+          },
+          {
+            exerciseId: 'bw-hollow-body-hold',
+            sets: 3,
+            durationSec: 35,
+            notes: 'Core bracing for impact protection on falls',
+          },
+          {
+            exerciseId: 'ring-towel-row',
+            sets: 3,
+            reps: 10,
+            notes: 'Towel or ring row biasing ring & pinky fingers',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const WORKOUT_CULT_PROGRAMS: CultProgram[] = CULT_PROGRAMS.filter(
@@ -522,19 +710,46 @@ export function buildPlannedWorkoutFromCult(
   workoutIndex = 0,
   exercises: Exercise[],
   profile: Profile,
+  nowMs = Date.now(),
 ): PlannedWorkout {
   const workout = program.workouts[workoutIndex] ?? program.workouts[0];
   const exerciseMap = new Map(exercises.map((e) => [e.id, e]));
+  const matGuard = evaluateMatDayGuard(profile, nowMs);
 
-  const items = workout.targets.map((target) => {
-    const ex = exerciseMap.get(target.exerciseId) ?? {
+  const resolvedTargets = workout.targets.map((target) => {
+    const rawEx = exerciseMap.get(target.exerciseId) ?? {
       id: target.exerciseId,
       name: target.exerciseId,
       primaryMuscles: [],
-      equipment: target.exerciseId.startsWith('kb-') ? 'kettlebell' : 'bodyweight',
-      trackingType: target.durationSec !== undefined ? 'duration' : 'reps',
+      equipment: target.exerciseId.startsWith('kb-')
+        ? ('kettlebell' as const)
+        : target.exerciseId.startsWith('grip-')
+          ? ('hand_gripper' as const)
+          : target.exerciseId.startsWith('ring-')
+            ? ('rings' as const)
+            : ('bodyweight' as const),
+      trackingType: target.durationSec !== undefined ? ('duration' as const) : ('reps' as const),
     };
+    if (isExerciseGuarded(rawEx, matGuard)) {
+      const subId = matGuard.substitutes.find((id) => exerciseMap.has(id));
+      const subEx = subId ? exerciseMap.get(subId) : undefined;
+      if (subEx) {
+        return {
+          target: {
+            ...target,
+            exerciseId: subEx.id,
+            durationSec: subEx.trackingType === 'duration' ? 40 : undefined,
+            reps: subEx.trackingType === 'reps' ? 10 : undefined,
+            notes: `${matGuard.label ?? 'MAT-DAY GUARD'} (swapped ${rawEx.name})`,
+          },
+          ex: subEx,
+        };
+      }
+    }
+    return { target, ex: rawEx };
+  });
 
+  const items = resolvedTargets.map(({ target, ex }) => {
     const isDuration = ex.trackingType === 'duration' || target.durationSec !== undefined;
     const defaultWeight =
       ex.equipment === 'kettlebell'
@@ -567,7 +782,9 @@ export function buildPlannedWorkoutFromCult(
     title: `${program.name} · ${workout.title}`,
     variantLabel: workout.title,
     adaptationMode: 'standard',
-    reasonChip: `${program.cultOrigin.toUpperCase()} // ${workout.subtitle}`,
+    reasonChip: `${program.cultOrigin.toUpperCase()} // ${workout.subtitle}${matGuard.active && matGuard.label ? ` // ${matGuard.label}` : ''}`,
+    matGuardActive: matGuard.active,
+    matGuardLabel: matGuard.label,
     items,
   };
 }

@@ -42,7 +42,7 @@ export const SHADOW_TRAINERS: TrainerDossier[] = [
       'kb-swing-two-hand',
       'kb-clean-and-press',
       'kb-goblet-squat',
-      'gripper-crush-rep',
+      'grip-crush-rep',
     ],
     skills: { strength: 10, conditioning: 7, mobility: 4, calisthenics: 5, tech: 6 },
     portrait: require('../../assets/trainers/orc-merc.webp') as ImageSourcePropType,
@@ -112,10 +112,50 @@ export const SHADOW_TRAINERS: TrainerDossier[] = [
       'kb-turkish-get-up',
       'kb-halo',
       'stretch-90-90-hip',
-      'stretch-cossack-squat',
+      'stretch-cossack-hold',
     ],
     skills: { strength: 6, conditioning: 8, mobility: 10, calisthenics: 8, tech: 9 },
     portrait: require('../../assets/trainers/elf-mage.webp') as ImageSourcePropType,
+  },
+  {
+    id: 'human-adept-m',
+    name: 'Kenji "Kuzushi" Sato',
+    callsign: 'KUZUSHI',
+    raceClass: 'Human Male // Physical Adept & Judo Conditioning Sensei',
+    unlockCost: 350,
+    specialty: 'Judo Prehab, Gi-Grip Armor & Rotational Core (Rings + 12kg KB + Grippers)',
+    lore: 'Late-30s Neo-Tokyo Physical Adept who treats randori longevity as an exact science: tendon armor, ring/gi-grip endurance, and 48h pre-mat forearm protection.',
+    programId: 'judo-mat-armor',
+    programName: 'MAT ARMOR // JUDO 20M PREHAB',
+    programFocus: 'Scapular rings, 12kg KB rotational stability, shrimping/ukemi & grip armor',
+    signatureExerciseIds: [
+      'ring-dead-hang-scap-pull',
+      'kb-split-squat-pass',
+      'grip-overcrush-hold',
+      'kb-plank-pull-through',
+    ],
+    skills: { strength: 8, conditioning: 8, mobility: 9, calisthenics: 8, tech: 9 },
+    portrait: require('../../assets/trainers/human-adept-m.webp') as ImageSourcePropType,
+  },
+  {
+    id: 'human-adept-f',
+    name: 'Hana "Ukemi" Takahashi',
+    callsign: 'UKEMI',
+    raceClass: 'Human Female // Physical Adept & Mat-Flow Specialist',
+    unlockCost: 350,
+    specialty: 'Ukemi Reflexes, Single-Leg Balance & Joint Durability (Rings + 12kg KB + Floor)',
+    lore: 'Early-30s underground tatami tactician focused on breakfall neck tension, ankle/hamstring sweep resilience, and zero-fatigue mat readiness.',
+    programId: 'judo-mat-armor',
+    programName: 'MAT ARMOR // UKEMI & BALANCE',
+    programFocus: 'Ebi shrimping, ukemi rolls, single-leg KB RDLs & ankle-sweep resilience',
+    signatureExerciseIds: [
+      'bw-shrimping-ukemi',
+      'kb-single-leg-rdl',
+      'bw-technical-stand-up',
+      'bw-single-leg-calf-raise',
+    ],
+    skills: { strength: 7, conditioning: 8, mobility: 10, calisthenics: 9, tech: 9 },
+    portrait: require('../../assets/trainers/human-adept-f.webp') as ImageSourcePropType,
   },
 ];
 
@@ -250,6 +290,10 @@ export function getTrainerCoachingCue(trainerId: TrainerId): string {
       return 'LYRA // ALIGN THE ENERGY CONDUITS, CONTROL THE ECCENTRIC';
     case 'elf-wraith':
       return 'WRAITH // DEAD SILENCE, LEVERAGE OVER RAW MASS';
+    case 'human-adept-m':
+      return 'KUZUSHI // PACK SHOULDERS, GRIP RING & PINKY, PROTECT THE MAT';
+    case 'human-adept-f':
+      return 'UKEMI // CHIN TUCKED, HIPS FLUID, STAY LIGHT ON THE TATAMI';
     case 'drone-unit-0':
     default:
       return 'UNIT-0 // EXECUTE WITH NEUTRAL SPINE & CONTROLLED TEMPO';

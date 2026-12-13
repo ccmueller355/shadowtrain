@@ -224,6 +224,40 @@ function renderHeadGlyph(pose: RigPose, skin: RigSkin): React.ReactNode {
           strokeWidth={2.5}
         />
       )}
+      {skin.headShape === 'headband' && (
+        <>
+          <Rect x={x - 11} y={y - 6} width={22} height={4} rx={1.5} fill={skin.accentColor} />
+          <Line
+            x1={x + 11}
+            y1={y - 4}
+            x2={x + 19}
+            y2={y + 1}
+            stroke={skin.jointColor}
+            strokeWidth={2}
+          />
+        </>
+      )}
+      {skin.headShape === 'bun-ribbon' && (
+        <>
+          <Circle cx={x} cy={y - 14} r={4.5} fill={skin.accentColor} />
+          <Line
+            x1={x + 4}
+            y1={y - 14}
+            x2={x + 14}
+            y2={y - 8}
+            stroke={skin.jointColor}
+            strokeWidth={2}
+          />
+          <Line
+            x1={x - 9}
+            y1={y - 4}
+            x2={x + 9}
+            y2={y - 4}
+            stroke={skin.jointColor}
+            strokeWidth={2}
+          />
+        </>
+      )}
     </>
   );
 }
