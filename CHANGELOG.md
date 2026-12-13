@@ -1,3 +1,12 @@
+## v0.1.6 — 2026-12-12
+
+### Changed
+
+- **Dependencies (Dependabot & Expo SDK 58)**:
+  - Bumped `vue` (`^3.5.46` → `^3.5.47`) and `prettier` (`^3.10.1` → `^3.10.2`) (#61, #62).
+  - Applied Expo SDK 58 updates for `expo-dev-client` (`~58.0.22` → `~58.0.23`), `expo-file-system` (`~58.0.15` → `~58.0.18`), `expo-sqlite` (`~58.0.18` → `~58.0.19`), `expo-status-bar` (`~58.0.5` → `~58.0.6`), `react-native` (`0.88.1` → `0.88.2`), and `react-native-screens` (`~4.30.1` → `~4.31.0`) to satisfy `expo-doctor`.
+  - Bumped Android `versionCode` to `6`.
+
 ## v0.1.5 — 2026-11-28
 
 ### Changed
