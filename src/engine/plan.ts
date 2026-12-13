@@ -61,7 +61,12 @@ const TRAINER_VARIANTS: Record<TrainerId, string[][]> = {
   'human-adept-m': [
     ['ring-dead-hang-scap-pull', 'ring-row', 'kb-split-squat-pass', 'grip-overcrush-hold'],
     ['kb-halo', 'kb-single-leg-rdl', 'bw-shrimping-ukemi', 'kb-plank-pull-through'],
-    ['kb-halo', 'bw-shrimping-ukemi', 'bw-single-leg-calf-raise', 'stretch-90-90-hip'],
+    [
+      'stretch-neck-cars-tuck',
+      'stretch-shoulder-cars',
+      'stretch-adductor-frog-rock',
+      'stretch-downward-dog-calf',
+    ],
   ],
   'human-adept-f': [
     ['bw-shrimping-ukemi', 'kb-single-leg-rdl', 'ring-support-hold', 'bw-technical-stand-up'],
@@ -71,7 +76,12 @@ const TRAINER_VARIANTS: Record<TrainerId, string[][]> = {
       'kb-plank-pull-through',
       'grip-eccentric-negative',
     ],
-    ['kb-halo', 'bw-single-leg-calf-raise', 'stretch-90-90-hip', 'stretch-thread-needle'],
+    [
+      'stretch-neck-cars-tuck',
+      'stretch-forearm-wrist-release',
+      'stretch-90-90-hip',
+      'stretch-adductor-frog-rock',
+    ],
   ],
   'drone-unit-0': [
     ['bw-push-up', 'bw-squat', 'bw-plank', 'stretch-deep-squat-pry'],

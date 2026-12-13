@@ -123,13 +123,13 @@ describe('M17-A: 2D Cyber-Skeleton Rig & Character Skins', () => {
     });
   });
 
-  it('covers all 59 seeded exercises and maps primaryMuscles to limb segments', () => {
+  it('covers all 63 seeded exercises and maps primaryMuscles to limb segments', () => {
     const allSeeded = [...coreKitExercises, ...publicExercises] as {
       id: string;
       equipment: 'kettlebell';
       category: 'hinge';
     }[];
-    expect(allSeeded).toHaveLength(59);
+    expect(allSeeded).toHaveLength(63);
     for (const ex of allSeeded) {
       const kf = getRigKeyframesForExercise(ex);
       expect(kf.start.head).toBeDefined();

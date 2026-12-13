@@ -11,6 +11,8 @@ import {
   buildPlannedWorkoutFromCult,
   COOLDOWN_CULT_PROGRAMS,
   getCultProgramById,
+  getOrderedMobilityPrograms,
+  WARMUP_CULT_PROGRAMS,
   WORKOUT_CULT_PROGRAMS,
 } from '../engine/programs';
 import { ALL_TRAINERS, getTrainerById, SHADOW_TRAINERS } from '../engine/trainers';
@@ -155,5 +157,20 @@ describe('Judo Discipline, Dual Human Adepts & 48h Mat-Day Guard', () => {
         ),
       ),
     ).toBe(true);
+
+    // Forearm/wrist stretching release is NEVER blocked by the 48h grip guard
+    expect(
+      isExerciseGuarded(
+        seedList.find((e) => e.id === 'stretch-forearm-wrist-release')!,
+        evaluateMatDayGuard(
+          { ...DEFAULT_PROFILE, activeDiscipline: 'judo', matDays: [2] },
+          mondayNoon,
+        ),
+      ),
+    ).toBe(false);
+
+    // Judo discipline prioritizes Judo Pre-Flex and Post-Flex blocks first
+    expect(getOrderedMobilityPrograms(WARMUP_CULT_PROGRAMS, 'judo')[0].id).toBe('judo-pre-flex');
+    expect(getOrderedMobilityPrograms(COOLDOWN_CULT_PROGRAMS, 'judo')[0].id).toBe('judo-post-flex');
   });
 });

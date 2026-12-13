@@ -722,5 +722,64 @@
       "Pull chest toward hands with body rigid like a plank",
       "Pause 1 second at top with shoulders packed down away from ears"
     ]
+  },
+  {
+    "id": "stretch-neck-cars-tuck",
+    "name": "Neck CARs & Ukemi Chin-Tuck",
+    "primaryMuscles": ["neck", "upper_back"],
+    "secondaryMuscles": ["shoulders"],
+    "equipment": "stretching",
+    "category": "stretching",
+    "trackingType": "duration",
+    "tier": "beginner",
+    "instructions": [
+      "Stand or sit tall with shoulders packed down and ribs stacked",
+      "Trace slow, pain-free controlled neck circles starting with a firm chin-tuck",
+      "Finish with 3x5s isometric chin-tucks to keep Ukemi neck tension active"
+    ]
+  },
+  {
+    "id": "stretch-forearm-wrist-release",
+    "name": "Gi-Grip Forearm & Wrist Release",
+    "primaryMuscles": ["forearms", "grip"],
+    "equipment": "stretching",
+    "category": "stretching",
+    "trackingType": "duration",
+    "tier": "beginner",
+    "instructions": [
+      "On all fours, turn palms flat with fingers pointing back toward knees",
+      "Rock hips gently backward until a moderate stretch hits flexors and wrists",
+      "Flip to backs of hands lightly for 15s to decompress extensor tendons"
+    ]
+  },
+  {
+    "id": "stretch-shoulder-cars",
+    "name": "Shoulder Capsule CARs & Opener",
+    "primaryMuscles": ["shoulders", "upper_back"],
+    "secondaryMuscles": ["chest"],
+    "equipment": "stretching",
+    "category": "stretching",
+    "trackingType": "duration",
+    "tier": "beginner",
+    "instructions": [
+      "Brace torso tight so ribs do not flare during arm rotation",
+      "Sweep one straight arm smoothly forward, overhead, and back in a full circle",
+      "Perform slow controlled rotations on each shoulder to lubricate the capsule"
+    ]
+  },
+  {
+    "id": "stretch-adductor-frog-rock",
+    "name": "Adductor Frog Rock & Hip Opener",
+    "primaryMuscles": ["hips", "adductors"],
+    "secondaryMuscles": ["hamstrings", "glutes"],
+    "equipment": "stretching",
+    "category": "stretching",
+    "trackingType": "duration",
+    "tier": "beginner",
+    "instructions": [
+      "Set knees wide on mat with ankles aligned behind knees and forearms down",
+      "Rock hips slowly backward toward heels while keeping lumbar spine neutral",
+      "Pause 2 seconds at comfortable end range before gliding forward"
+    ]
   }
 ]

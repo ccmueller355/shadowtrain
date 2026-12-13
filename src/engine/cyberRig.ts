@@ -656,12 +656,17 @@ const RIG_ALIASES: Record<string, string> = {
   'bw-single-leg-calf-raise': 'bw-squat',
   'bw-technical-stand-up': 'kb-turkish-get-up',
   'ring-towel-row': 'ring-pull-up',
+  'stretch-neck-cars-tuck': 'stretch-thoracic-open',
+  'stretch-forearm-wrist-release': 'grip-crush-rep',
+  'stretch-shoulder-cars': 'stretch-pec-doorway',
+  'stretch-adductor-frog-rock': 'stretch-90-90-hip',
 };
 
 const MUSCLE_TO_SEGMENTS: Record<string, number[]> = {
   core: [0],
   abs: [0],
   obliques: [0],
+  neck: [0, 1],
   lower_back: [0],
   chest: [1, 2, 4],
   shoulders: [1, 2, 4],
@@ -675,6 +680,7 @@ const MUSCLE_TO_SEGMENTS: Record<string, number[]> = {
   hamstrings: [6, 7, 8, 9],
   glutes: [6, 8],
   hips: [6, 8],
+  adductors: [6, 8],
   calves: [7, 9],
   ankles: [7, 9],
 };

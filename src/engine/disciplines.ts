@@ -50,7 +50,12 @@ export const DISCIPLINE_PROFILES: Record<DisciplineId, DisciplineProfile> = {
     adaptiveVariants: [
       ['ring-dead-hang-scap-pull', 'ring-row', 'kb-split-squat-pass', 'grip-overcrush-hold'],
       ['kb-halo', 'kb-single-leg-rdl', 'bw-shrimping-ukemi', 'kb-plank-pull-through'],
-      ['kb-halo', 'bw-shrimping-ukemi', 'bw-single-leg-calf-raise', 'stretch-90-90-hip'],
+      [
+        'stretch-neck-cars-tuck',
+        'stretch-shoulder-cars',
+        'stretch-adductor-frog-rock',
+        'stretch-90-90-hip',
+      ],
     ],
   },
 };
@@ -142,6 +147,7 @@ export function isExerciseGuarded(
   guard: MatDayGuardStatus,
 ): boolean {
   if (!guard.active) return false;
+  if (exercise.equipment === 'stretching') return false;
   if (guard.guardedEquipment.includes(exercise.equipment)) {
     return true;
   }

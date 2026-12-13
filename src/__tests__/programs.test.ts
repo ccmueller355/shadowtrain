@@ -5,6 +5,7 @@ import {
   COOLDOWN_CULT_PROGRAMS,
   CULT_PROGRAMS,
   getCultProgramById,
+  WARMUP_CULT_PROGRAMS,
   WORKOUT_CULT_PROGRAMS,
 } from '../engine/programs';
 import { Exercise, Profile } from '../types';
@@ -62,10 +63,15 @@ describe('Cult Program Templates & Catalog (M12)', () => {
     expect(ids).toContain('full-body-cooldown');
 
     expect(WORKOUT_CULT_PROGRAMS.every((p) => p.category !== 'mobility')).toBe(true);
+    expect(WARMUP_CULT_PROGRAMS.map((p) => p.id)).toEqual(['judo-pre-flex', 'general-pre-flex']);
     expect(COOLDOWN_CULT_PROGRAMS.map((p) => p.id)).toEqual([
       'bio-hacker-desk-reset',
       'full-body-cooldown',
+      'judo-post-flex',
     ]);
+    expect(getCultProgramById('judo-mat-armor')?.workouts.map((w) => w.id)).toContain(
+      'judo-10m-active-mobility',
+    );
   });
 
   it('retrieves program by id', () => {
