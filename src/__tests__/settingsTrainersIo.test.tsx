@@ -58,9 +58,9 @@ describe('M7 Settings, 5 Shadow Trainers Dossier, Creds & Data Portability', () 
   });
 
   describe('SHADOW_TRAINERS & Trainer Helpers', () => {
-    it('provides UNIT-0 as starter and 5 Shadow Trainers in progression order', () => {
-      expect(SHADOW_TRAINERS).toHaveLength(5);
-      expect(ALL_TRAINERS).toHaveLength(6);
+    it('provides UNIT-0 as starter and 7 Shadow Trainers in progression order', () => {
+      expect(SHADOW_TRAINERS).toHaveLength(7);
+      expect(ALL_TRAINERS).toHaveLength(8);
       expect(ALL_TRAINERS.map((t) => t.id)).toEqual([
         'drone-unit-0',
         'orc-merc',
@@ -68,6 +68,8 @@ describe('M7 Settings, 5 Shadow Trainers Dossier, Creds & Data Portability', () 
         'human-soldier',
         'elf-wraith',
         'elf-mage',
+        'human-adept-m',
+        'human-adept-f',
       ]);
       expect(getTrainerById('human-decker').callsign).toBe('GLITCH');
       expect(getTrainerById(undefined).id).toBe('drone-unit-0');
@@ -301,7 +303,23 @@ describe('M7 Settings, 5 Shadow Trainers Dossier, Creds & Data Portability', () 
       expect(getTrainerCoachingCue('human-soldier')).toContain('VANGUARD');
       expect(getTrainerCoachingCue('elf-mage')).toContain('LYRA');
       expect(getTrainerCoachingCue('elf-wraith')).toContain('WRAITH');
+      expect(getTrainerCoachingCue('human-adept-m')).toContain('KUZUSHI');
+      expect(getTrainerCoachingCue('human-adept-f')).toContain('UKEMI');
       expect(getTrainerCoachingCue('drone-unit-0')).toContain('UNIT-0');
+    });
+
+    it('toggles martial discipline and weekly dojo mat days from settings', () => {
+      render(<SettingsScreen />);
+
+      fireEvent.press(screen.getByTestId('discipline-btn-judo'));
+      expect(useProfileStore.getState().profile.activeDiscipline).toBe('judo');
+      expect(screen.getByTestId('mat-guard-status')).toBeTruthy();
+
+      fireEvent.press(screen.getByTestId('mat-day-3'));
+      expect(useProfileStore.getState().profile.matDays).toEqual([3]);
+
+      fireEvent.press(screen.getByTestId('discipline-btn-general'));
+      expect(useProfileStore.getState().profile.activeDiscipline).toBe('general');
     });
 
     it('updates weekly frequency and session duration from settings controls (M12)', () => {

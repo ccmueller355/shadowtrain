@@ -6,8 +6,16 @@ export type Units = 'kg' | 'lb';
 export type TrackingType = 'reps' | 'duration';
 export type DifficultyTier = 'beginner' | 'mid' | 'advanced';
 export type SessionDuration = 'express' | 'standard' | 'beast';
+export type DisciplineId = 'general' | 'judo';
 export type TrainerId =
-  'orc-merc' | 'human-decker' | 'human-soldier' | 'elf-mage' | 'elf-wraith' | 'drone-unit-0';
+  | 'orc-merc'
+  | 'human-decker'
+  | 'human-soldier'
+  | 'elf-mage'
+  | 'elf-wraith'
+  | 'human-adept-m'
+  | 'human-adept-f'
+  | 'drone-unit-0';
 
 export type Equipment =
   | 'kettlebell'
@@ -37,6 +45,9 @@ export interface Profile {
   weeklyTargetDays?: number;
   targetDuration?: SessionDuration;
   claimedRewardIds?: string[];
+  activeDiscipline?: DisciplineId;
+  matDays?: number[];
+  nextMatDayIso?: string;
 }
 
 export interface Exercise {

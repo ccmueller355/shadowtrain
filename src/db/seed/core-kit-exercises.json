@@ -588,5 +588,198 @@
       "Push chest gently toward thighs to lengthen lats and shoulders",
       "Pedal heels slowly toward the deck to stretch calves and Achilles"
     ]
+  },
+  {
+    "id": "ring-dead-hang-scap-pull",
+    "name": "Ring Dead Hang & Scapula Pull",
+    "primaryMuscles": ["lats", "upper_back", "forearms"],
+    "secondaryMuscles": ["grip", "shoulders"],
+    "equipment": "rings",
+    "category": "pull",
+    "trackingType": "reps",
+    "tier": "beginner",
+    "instructions": [
+      "Hang from rings with straight arms (toes may lightly touch floor if ceiling is low)",
+      "Depress shoulder blades down away from ears and hold 2 seconds",
+      "Lower smoothly into passive hang; finish set with 15s relaxed hang"
+    ]
+  },
+  {
+    "id": "kb-split-squat-pass",
+    "name": "Split Squat with KB Figure-8 Pass",
+    "primaryMuscles": ["quads", "glutes"],
+    "secondaryMuscles": ["core", "hips", "forearms"],
+    "equipment": "kettlebell",
+    "category": "squat",
+    "trackingType": "reps",
+    "tier": "mid",
+    "instructions": [
+      "Hold a deep split squat with back knee hovering just above the floor",
+      "Keep torso upright and hips square while passing kettlebell under lead thigh",
+      "Alternate hands in a tight controlled figure-8 without torso twist"
+    ]
+  },
+  {
+    "id": "kb-single-leg-rdl",
+    "name": "Single-Leg Kettlebell RDL",
+    "primaryMuscles": ["hamstrings", "glutes"],
+    "secondaryMuscles": ["core", "lower_back", "calves"],
+    "equipment": "kettlebell",
+    "category": "hinge",
+    "trackingType": "reps",
+    "tier": "mid",
+    "instructions": [
+      "Balance on one softly bent leg holding kettlebell in the opposite hand",
+      "Hinge at the hips and extend the free leg straight back in line with torso",
+      "Lower until hamstring tension loads, then drive hips tall to standing"
+    ]
+  },
+  {
+    "id": "bw-shrimping-ukemi",
+    "name": "Judo Shrimping (Ebi) & Back Roll (Ukemi)",
+    "primaryMuscles": ["core", "hips"],
+    "secondaryMuscles": ["glutes", "shoulders"],
+    "equipment": "bodyweight",
+    "category": "core",
+    "trackingType": "duration",
+    "tier": "beginner",
+    "instructions": [
+      "On mat or carpet, bridge and hip-escape cleanly side to side (Ebi)",
+      "Transition to a squat and roll smoothly back onto rounded upper back",
+      "Keep chin tucked tightly to chest throughout so head never contacts floor"
+    ]
+  },
+  {
+    "id": "kb-plank-pull-through",
+    "name": "Kettlebell Plank Pull-Through",
+    "primaryMuscles": ["core", "shoulders"],
+    "secondaryMuscles": ["obliques", "glutes", "lats"],
+    "equipment": "kettlebell",
+    "category": "core",
+    "trackingType": "reps",
+    "tier": "mid",
+    "instructions": [
+      "Set a wide-foot high plank with kettlebell placed outside one hand",
+      "Reach across underneath torso with opposite hand and drag bell across",
+      "Lock hips and ribs level so pelvis does not sway side to side"
+    ]
+  },
+  {
+    "id": "grip-eccentric-negative",
+    "name": "Hand Gripper Controlled Negative",
+    "primaryMuscles": ["forearms", "grip"],
+    "equipment": "hand_gripper",
+    "category": "grip",
+    "trackingType": "reps",
+    "tier": "mid",
+    "instructions": [
+      "Seat gripper deep in palm focusing ring and pinky finger pressure",
+      "Use both hands to close handles fully, then release assisting hand",
+      "Resist the spring open slowly over 3-4 seconds under control"
+    ]
+  },
+  {
+    "id": "bw-single-leg-calf-raise",
+    "name": "Single-Leg Calf Raise",
+    "primaryMuscles": ["calves"],
+    "secondaryMuscles": ["ankles"],
+    "equipment": "bodyweight",
+    "category": "squat",
+    "trackingType": "reps",
+    "tier": "beginner",
+    "instructions": [
+      "Stand on one foot (light fingertip balance on wall if needed)",
+      "Press smoothly onto the ball of the foot with ankle stacked straight",
+      "Lower heel slowly for 2-3 seconds to fortify ankle against foot sweeps"
+    ]
+  },
+  {
+    "id": "bw-technical-stand-up",
+    "name": "Technical Stand-Up",
+    "primaryMuscles": ["core", "glutes", "shoulders"],
+    "secondaryMuscles": ["hips", "quads"],
+    "equipment": "bodyweight",
+    "category": "core",
+    "trackingType": "reps",
+    "tier": "beginner",
+    "instructions": [
+      "Start seated with one hand posted behind and opposite foot planted",
+      "Bridge hips high while keeping free hand guarding your face",
+      "Sweep bottom leg cleanly back into a balanced fighting stance"
+    ]
+  },
+  {
+    "id": "ring-towel-row",
+    "name": "Ring / Towel Row (Gi Grip)",
+    "primaryMuscles": ["lats", "upper_back", "forearms"],
+    "secondaryMuscles": ["grip", "biceps"],
+    "equipment": "rings",
+    "category": "pull",
+    "trackingType": "reps",
+    "tier": "mid",
+    "instructions": [
+      "Loop towel over rings or grip rings primarily with ring and little fingers",
+      "Pull chest toward hands with body rigid like a plank",
+      "Pause 1 second at top with shoulders packed down away from ears"
+    ]
+  },
+  {
+    "id": "stretch-neck-cars-tuck",
+    "name": "Neck CARs & Ukemi Chin-Tuck",
+    "primaryMuscles": ["neck", "upper_back"],
+    "secondaryMuscles": ["shoulders"],
+    "equipment": "stretching",
+    "category": "stretching",
+    "trackingType": "duration",
+    "tier": "beginner",
+    "instructions": [
+      "Stand or sit tall with shoulders packed down and ribs stacked",
+      "Trace slow, pain-free controlled neck circles starting with a firm chin-tuck",
+      "Finish with 3x5s isometric chin-tucks to keep Ukemi neck tension active"
+    ]
+  },
+  {
+    "id": "stretch-forearm-wrist-release",
+    "name": "Gi-Grip Forearm & Wrist Release",
+    "primaryMuscles": ["forearms", "grip"],
+    "equipment": "stretching",
+    "category": "stretching",
+    "trackingType": "duration",
+    "tier": "beginner",
+    "instructions": [
+      "On all fours, turn palms flat with fingers pointing back toward knees",
+      "Rock hips gently backward until a moderate stretch hits flexors and wrists",
+      "Flip to backs of hands lightly for 15s to decompress extensor tendons"
+    ]
+  },
+  {
+    "id": "stretch-shoulder-cars",
+    "name": "Shoulder Capsule CARs & Opener",
+    "primaryMuscles": ["shoulders", "upper_back"],
+    "secondaryMuscles": ["chest"],
+    "equipment": "stretching",
+    "category": "stretching",
+    "trackingType": "duration",
+    "tier": "beginner",
+    "instructions": [
+      "Brace torso tight so ribs do not flare during arm rotation",
+      "Sweep one straight arm smoothly forward, overhead, and back in a full circle",
+      "Perform slow controlled rotations on each shoulder to lubricate the capsule"
+    ]
+  },
+  {
+    "id": "stretch-adductor-frog-rock",
+    "name": "Adductor Frog Rock & Hip Opener",
+    "primaryMuscles": ["hips", "adductors"],
+    "secondaryMuscles": ["hamstrings", "glutes"],
+    "equipment": "stretching",
+    "category": "stretching",
+    "trackingType": "duration",
+    "tier": "beginner",
+    "instructions": [
+      "Set knees wide on mat with ankles aligned behind knees and forearms down",
+      "Rock hips slowly backward toward heels while keeping lumbar spine neutral",
+      "Pause 2 seconds at comfortable end range before gliding forward"
+    ]
   }
 ]

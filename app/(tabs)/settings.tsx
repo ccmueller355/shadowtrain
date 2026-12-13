@@ -17,6 +17,7 @@ import appJson from '../../app.json';
 import { CyberpunkCard } from '../../src/components/CyberpunkCard';
 import { RadioPlayerBar } from '../../src/components/RadioPlayerBar';
 import { playCyberCue, speakTrainerCue } from '../../src/engine/audio';
+import { evaluateMatDayGuard } from '../../src/engine/disciplines';
 import {
   parseAndValidateBackupJson,
   serializeBackupJson,
@@ -27,6 +28,7 @@ import {
   canUnlockTrainer,
   getTrainerById,
   isTrainerUnlocked,
+  SHADOW_TRAINERS,
 } from '../../src/engine/trainers';
 import { useExerciseStore } from '../../src/stores/exerciseStore';
 import { useProfileStore } from '../../src/stores/profileStore';
@@ -35,7 +37,7 @@ import { useSessionStore } from '../../src/stores/sessionStore';
 import { ThemeName, themes } from '../../src/theme/themes';
 import { useAppTheme } from '../../src/theme/useTheme';
 import { useThemeStyles } from '../../src/theme/useThemeStyles';
-import { Equipment, Goal, SessionDuration, TrainerId, Units } from '../../src/types';
+import { DisciplineId, Equipment, Goal, SessionDuration, TrainerId, Units } from '../../src/types';
 
 const THEME_KEYS = Object.keys(themes) as ThemeName[];
 const GOALS: Goal[] = ['strength', 'hypertrophy', 'endurance'];
@@ -61,6 +63,11 @@ const DURATIONS: { id: SessionDuration; label: string }[] = [
   { id: 'standard', label: 'STANDARD (~40m)' },
   { id: 'beast', label: 'BEAST (~60m)' },
 ];
+const DISCIPLINES: { id: DisciplineId; label: string }[] = [
+  { id: 'general', label: 'GENERAL DECK' },
+  { id: 'judo', label: 'JUDO // MAT ARMOR' },
+];
+const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
 export default function SettingsScreen() {
   const theme = useAppTheme();
@@ -75,6 +82,8 @@ export default function SettingsScreen() {
   const setFixedKettlebellWeight = useProfileStore((s) => s.setFixedKettlebellWeight);
   const setWeeklyTargetDays = useProfileStore((s) => s.setWeeklyTargetDays);
   const setTargetDuration = useProfileStore((s) => s.setTargetDuration);
+  const setActiveDiscipline = useProfileStore((s) => s.setActiveDiscipline);
+  const toggleMatDay = useProfileStore((s) => s.toggleMatDay);
   const toggleEquipment = useProfileStore((s) => s.toggleEquipment);
   const unlockAndSelectTrainer = useProfileStore((s) => s.unlockAndSelectTrainer);
 
@@ -102,6 +111,7 @@ export default function SettingsScreen() {
   const selectedUnlocked = isTrainerUnlocked(profile, selectedTrainer.id);
   const selectedActive = (profile.activeTrainerId ?? 'drone-unit-0') === selectedTrainer.id;
   const selectedAffordable = canUnlockTrainer(profile, selectedTrainer.id);
+  const matGuard = evaluateMatDayGuard(profile);
 
   const allSessions = activeSession ? [activeSession, ...recentSessions] : recentSessions;
 
@@ -178,7 +188,7 @@ export default function SettingsScreen() {
       </View>
 
       <Text style={[styles.section, ts.sectionHeader]}>
-        TRAINER ROSTER (UNIT-0 + 5 SPECIALISTS)
+        TRAINER ROSTER (UNIT-0 + {SHADOW_TRAINERS.length} SPECIALISTS)
       </Text>
       <View style={styles.trainerRosterRow}>
         {ALL_TRAINERS.map((trainer) => {
@@ -430,6 +440,57 @@ export default function SettingsScreen() {
             );
           })}
         </View>
+
+        <Text style={[styles.subLabel, ts.textMuted]}>MARTIAL DISCIPLINE & DOJO GUARD (48H)</Text>
+        <View style={styles.chipRow}>
+          {DISCIPLINES.map((disc) => {
+            const active = (profile.activeDiscipline ?? 'general') === disc.id;
+            return (
+              <TouchableOpacity
+                key={disc.id}
+                testID={`discipline-btn-${disc.id}`}
+                style={[
+                  styles.smallChip,
+                  ts.surface,
+                  { borderColor: active ? theme.colors.primary : theme.colors.border },
+                ]}
+                onPress={() => setActiveDiscipline(disc.id)}
+              >
+                <Text style={[styles.chipText, active ? ts.accent : ts.text]}>{disc.label}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+        {(profile.activeDiscipline ?? 'general') !== 'general' && (
+          <>
+            <View style={styles.chipRow}>
+              {WEEKDAYS.map((day, idx) => {
+                const active = (profile.matDays ?? []).includes(idx);
+                return (
+                  <TouchableOpacity
+                    key={day}
+                    testID={`mat-day-${idx}`}
+                    style={[
+                      styles.smallChip,
+                      ts.surface,
+                      { borderColor: active ? theme.colors.primary : theme.colors.border },
+                    ]}
+                    onPress={() => toggleMatDay(idx)}
+                  >
+                    <Text style={[styles.chipText, active ? ts.accent : ts.textMuted]}>{day}</Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <Text style={[styles.meta, ts.textMuted]} testID="mat-guard-status">
+              {matGuard.active
+                ? `${matGuard.label} (${matGuard.hoursUntilMat}H TO MAT)`
+                : matGuard.hoursUntilMat !== null
+                  ? `NEXT DOJO IN ${matGuard.hoursUntilMat}H // FULL GRIP WORK CLEAR`
+                  : 'SELECT DOJO MAT DAYS TO ARM 48H GRIP GUARD'}
+            </Text>
+          </>
+        )}
 
         <Text style={[styles.subLabel, ts.textMuted]}>AVAILABLE EQUIPMENT KIT</Text>
         <View style={styles.chipRow}>
@@ -730,7 +791,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   trainerChip: {
-    width: '18%',
+    width: '23%',
     minWidth: 62,
     borderWidth: 1,
     borderRadius: 6,

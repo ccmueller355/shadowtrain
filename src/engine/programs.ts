@@ -1,9 +1,11 @@
 // ─── [ NEURAL DECK v5.1 $ AI::GENERATED ] ───
-import { Entry, Exercise, Profile, SetRecord } from '../types';
+import { DisciplineId, Entry, Exercise, Profile, SetRecord, TrainerId } from '../types';
+import { evaluateMatDayGuard, isExerciseGuarded } from './disciplines';
 import { PlannedWorkout } from './plan';
 import { formatSuggestionChip, Suggestion } from './suggest';
 
-export type ProgramCategory = 'kettlebell' | 'calisthenics' | 'hybrid' | 'rings' | 'mobility';
+export type ProgramCategory =
+  'kettlebell' | 'calisthenics' | 'hybrid' | 'rings' | 'mobility' | 'martial';
 
 export interface ProgramExerciseTarget {
   exerciseId: string;
@@ -33,9 +35,13 @@ export interface CultProgram {
   name: string;
   cultOrigin: string;
   category: ProgramCategory;
+  phase?: 'warmup' | 'cooldown';
   difficulty: 'novice' | 'intermediate' | 'advanced';
   description: string;
   badge: string;
+  discipline?: DisciplineId;
+  estimatedMinutes?: number;
+  trainerId?: TrainerId;
   workouts: ProgramWorkout[];
 }
 
@@ -503,15 +509,440 @@ export const CULT_PROGRAMS: CultProgram[] = [
       },
     ],
   },
+  {
+    id: 'judo-mat-armor',
+    name: 'JUDO // MAT ARMOR 20',
+    cultOrigin: 'Kuzushi & Ukemi // Tatami Prehab Protocol',
+    category: 'martial',
+    difficulty: 'novice',
+    badge: 'MARTIAL PREHAB // 48H GRIP GUARD',
+    discipline: 'judo',
+    estimatedMinutes: 20,
+    trainerId: 'human-adept-m',
+    description:
+      'Compact 20-minute home hardware maintenance for 1x/week mat practitioners: ring scapular armor, 12kg kettlebell rotational stability, ukemi breakfall priming, and conditional Gi-grip loading.',
+    workouts: [
+      {
+        id: 'judo-20m-full',
+        title: 'JUDO · 20M RINGS + 12KG KB + GRIP',
+        subtitle: '6m Rings + 8m 12kg KB + 6m Floor & Grippers (use >=48h before dojo)',
+        recommendedTimerMode: 'rounds',
+        timerConfig: {
+          workSec: 45,
+          restSec: 30,
+          rounds: 8,
+        },
+        targets: [
+          {
+            exerciseId: 'ring-dead-hang-scap-pull',
+            sets: 2,
+            reps: 10,
+            isWarmup: true,
+            notes: 'Hold 2s scapular depression; finish with 15s passive hang',
+          },
+          {
+            exerciseId: 'ring-row',
+            sets: 3,
+            reps: 10,
+            notes: 'Gi-grip focus: bias ring & little finger, 1s squeeze at chest',
+          },
+          {
+            exerciseId: 'ring-support-hold',
+            sets: 2,
+            durationSec: 20,
+            notes: 'Turn rings slightly out, shoulders packed down',
+          },
+          {
+            exerciseId: 'kb-halo',
+            sets: 2,
+            reps: 10,
+            isWarmup: true,
+            notes: '5 clockwise + 5 counter-clockwise with braced ribs',
+          },
+          {
+            exerciseId: 'kb-split-squat-pass',
+            sets: 2,
+            reps: 10,
+            notes: '12kg figure-8 pass under front thigh; 10 passes per lead leg',
+          },
+          {
+            exerciseId: 'kb-single-leg-rdl',
+            sets: 2,
+            reps: 8,
+            notes: '6-8 per leg; protects hamstrings & ankles against Ashi-waza',
+          },
+          {
+            exerciseId: 'bw-shrimping-ukemi',
+            sets: 2,
+            durationSec: 45,
+            notes: '10 Ebi hip-escapes + 5 slow tucked-chin backward rolls',
+          },
+          {
+            exerciseId: 'kb-plank-pull-through',
+            sets: 2,
+            reps: 10,
+            notes: 'Slow anti-rotation drag across under torso',
+          },
+          {
+            exerciseId: 'grip-overcrush-hold',
+            sets: 3,
+            durationSec: 15,
+            notes: 'Gi simulation: seat deep in palm, squeeze with ring & pinky',
+          },
+          {
+            exerciseId: 'grip-eccentric-negative',
+            sets: 2,
+            reps: 6,
+            notes: 'Two-hand close, 3-4s slow single-hand eccentric release',
+          },
+        ],
+      },
+      {
+        id: 'judo-20m-mat-eve',
+        title: 'JUDO · MAT-EVE PREHAB (GRIP-SAFE)',
+        subtitle: 'Safe inside 48h of dojo night — zero forearm burnout',
+        recommendedTimerMode: 'rounds',
+        timerConfig: {
+          workSec: 40,
+          restSec: 25,
+          rounds: 6,
+        },
+        targets: [
+          {
+            exerciseId: 'kb-halo',
+            sets: 2,
+            reps: 10,
+            isWarmup: true,
+            notes: 'Warm neck and rotator cuff without gripping hard',
+          },
+          {
+            exerciseId: 'ring-support-hold',
+            sets: 2,
+            durationSec: 20,
+            notes: 'Straight-arm joint alignment',
+          },
+          {
+            exerciseId: 'kb-split-squat-pass',
+            sets: 2,
+            reps: 8,
+            notes: 'Light rotational stance stability',
+          },
+          {
+            exerciseId: 'kb-single-leg-rdl',
+            sets: 2,
+            reps: 6,
+            notes: 'Smooth eccentric hinge control',
+          },
+          {
+            exerciseId: 'bw-shrimping-ukemi',
+            sets: 2,
+            durationSec: 45,
+            notes: 'Keep breakfall & hip-escape reflexes sharp',
+          },
+          {
+            exerciseId: 'stretch-90-90-hip',
+            sets: 2,
+            durationSec: 45,
+            notes: 'Hip capsule decompression before mat day',
+          },
+        ],
+      },
+      {
+        id: 'judo-15m-living-room',
+        title: 'JUDO · 15M MINIMAL FLOOR & TOWEL',
+        subtitle: 'Bodyweight + optional ring/towel row when short on time',
+        recommendedTimerMode: 'rest',
+        timerConfig: {
+          workSec: 0,
+          restSec: 45,
+          rounds: 5,
+        },
+        targets: [
+          {
+            exerciseId: 'bw-single-leg-calf-raise',
+            sets: 2,
+            reps: 12,
+            notes: 'Slow tempo per side to fortify ankle stability',
+          },
+          {
+            exerciseId: 'bw-shrimping-ukemi',
+            sets: 2,
+            durationSec: 45,
+            notes: '10 Ebi + 5 tucked-chin back rolls on carpet',
+          },
+          {
+            exerciseId: 'bw-technical-stand-up',
+            sets: 2,
+            reps: 10,
+            notes: '5 per side into balanced fighting stance',
+          },
+          {
+            exerciseId: 'bw-hollow-body-hold',
+            sets: 3,
+            durationSec: 35,
+            notes: 'Core bracing for impact protection on falls',
+          },
+          {
+            exerciseId: 'ring-towel-row',
+            sets: 3,
+            reps: 10,
+            notes: 'Towel or ring row biasing ring & pinky fingers',
+          },
+        ],
+      },
+      {
+        id: 'judo-10m-active-mobility',
+        title: 'JUDO · 10M ACTIVE MOBILITY FLOW',
+        subtitle: 'Off-day neck, shoulder, hip & leg maintenance to stay loose all week',
+        recommendedTimerMode: 'rounds',
+        timerConfig: {
+          workSec: 45,
+          restSec: 15,
+          rounds: 6,
+        },
+        targets: [
+          {
+            exerciseId: 'stretch-neck-cars-tuck',
+            sets: 1,
+            durationSec: 45,
+            notes: 'Slow neck CARs + 3x5s Ukemi chin-tuck holds',
+          },
+          {
+            exerciseId: 'stretch-shoulder-cars',
+            sets: 1,
+            durationSec: 45,
+            notes: 'Full-range scapular & shoulder capsule circles',
+          },
+          {
+            exerciseId: 'stretch-90-90-hip',
+            sets: 2,
+            durationSec: 45,
+            notes: 'Active internal/external hip rotation switches',
+          },
+          {
+            exerciseId: 'stretch-adductor-frog-rock',
+            sets: 2,
+            durationSec: 45,
+            notes: 'Groin & hip capsule opening for deep entries',
+          },
+          {
+            exerciseId: 'stretch-deep-squat-pry',
+            sets: 1,
+            durationSec: 45,
+            notes: 'Prying squat + ankle dorsiflexion pulses',
+          },
+          {
+            exerciseId: 'stretch-downward-dog-calf',
+            sets: 1,
+            durationSec: 45,
+            notes: 'Pedal calves, Achilles & posterior chain',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'judo-pre-flex',
+    name: 'JUDO // PRE-MAT DYNAMIC PRIMER',
+    cultOrigin: 'Pre-Session Joint Primer // Neck, Shoulders, Hips & Ankles',
+    category: 'mobility',
+    phase: 'warmup',
+    difficulty: 'novice',
+    badge: 'PRE-FLEX // 5 MIN DYNAMIC',
+    discipline: 'judo',
+    estimatedMinutes: 5,
+    trainerId: 'human-adept-f',
+    description:
+      'Dynamic pre-session primer before home strength or dojo mats: awakens neck Ukemi tension, shoulder capsules, hip rotation, and ankle spring without fatiguing muscles.',
+    workouts: [
+      {
+        id: 'judo-pre-primer',
+        title: 'JUDO PRE-FLEX · 5 MIN PRIMER',
+        subtitle: 'Neck CARs, Shoulder CARs, 90/90 Hips, Deep Squat Pry & Single-Leg Calf Prep',
+        recommendedTimerMode: 'rounds',
+        timerConfig: {
+          workSec: 40,
+          restSec: 15,
+          rounds: 5,
+        },
+        targets: [
+          {
+            exerciseId: 'stretch-neck-cars-tuck',
+            sets: 1,
+            durationSec: 40,
+            isWarmup: true,
+            notes: 'Awaken cervical control & chin-tuck reflex',
+          },
+          {
+            exerciseId: 'stretch-shoulder-cars',
+            sets: 1,
+            durationSec: 40,
+            isWarmup: true,
+            notes: 'Lubricate rotator cuff before rings or KB',
+          },
+          {
+            exerciseId: 'stretch-90-90-hip',
+            sets: 1,
+            durationSec: 45,
+            isWarmup: true,
+            notes: 'Active hip switches (no long static holds)',
+          },
+          {
+            exerciseId: 'stretch-deep-squat-pry',
+            sets: 1,
+            durationSec: 45,
+            isWarmup: true,
+            notes: 'Open ankles, knees & thoracic spine',
+          },
+          {
+            exerciseId: 'bw-single-leg-calf-raise',
+            sets: 1,
+            reps: 12,
+            isWarmup: true,
+            notes: 'Light ankle spring prep before sweeps & squats',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'general-pre-flex',
+    name: 'NEURAL PRIMER // DYNAMIC WARMUP',
+    cultOrigin: 'Pre-Session Activation // Spine, Shoulders & Hips',
+    category: 'mobility',
+    phase: 'warmup',
+    difficulty: 'novice',
+    badge: 'PRE-FLEX // 4 MIN PRIMER',
+    estimatedMinutes: 4,
+    description:
+      'Quick 4-minute dynamic warmup to lubricate the spine, shoulders, and hips before heavy kettlebell or calisthenics work.',
+    workouts: [
+      {
+        id: 'warmup-dynamic-4m',
+        title: 'DYNAMIC PRE-FLEX · 4 MIN',
+        subtitle: 'Cat-Cow, Shoulder CARs & Deep Squat Pry',
+        recommendedTimerMode: 'rounds',
+        timerConfig: {
+          workSec: 40,
+          restSec: 15,
+          rounds: 3,
+        },
+        targets: [
+          {
+            exerciseId: 'stretch-cat-cow',
+            sets: 1,
+            reps: 10,
+            isWarmup: true,
+            notes: 'Warm thoracic and lumbar segments',
+          },
+          {
+            exerciseId: 'stretch-shoulder-cars',
+            sets: 1,
+            durationSec: 40,
+            isWarmup: true,
+            notes: 'Controlled shoulder circles',
+          },
+          {
+            exerciseId: 'stretch-deep-squat-pry',
+            sets: 1,
+            durationSec: 45,
+            isWarmup: true,
+            notes: 'Open hips & ankles before loading',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'judo-post-flex',
+    name: 'JUDO // TATAMI DECOMPRESSION',
+    cultOrigin: 'Post-Session Recovery // Neck, Forearms, Hips & Legs',
+    category: 'mobility',
+    phase: 'cooldown',
+    difficulty: 'novice',
+    badge: 'POST-FLEX // 8 MIN RELEASE',
+    discipline: 'judo',
+    estimatedMinutes: 8,
+    trainerId: 'human-adept-f',
+    description:
+      'Post-workout or post-dojo decompression targeting tight Gi forearms, neck, upper back, adductors, hip flexors, and calves.',
+    workouts: [
+      {
+        id: 'judo-post-decompress',
+        title: 'JUDO POST-FLEX · 8 MIN TATAMI RELEASE',
+        subtitle: 'Neck, Forearm/Wrist Release, Thread-Needle, Frog Rock, Couch & Calves',
+        recommendedTimerMode: 'rounds',
+        timerConfig: {
+          workSec: 45,
+          restSec: 15,
+          rounds: 6,
+        },
+        targets: [
+          {
+            exerciseId: 'stretch-neck-cars-tuck',
+            sets: 1,
+            durationSec: 40,
+            notes: 'Gentle cervical decompression after collar ties',
+          },
+          {
+            exerciseId: 'stretch-forearm-wrist-release',
+            sets: 2,
+            durationSec: 40,
+            notes: 'Flush Gi-grip flexor & extensor tension',
+          },
+          {
+            exerciseId: 'stretch-thread-needle',
+            sets: 2,
+            durationSec: 40,
+            notes: 'Release upper back & rotational thoracic stiffness',
+          },
+          {
+            exerciseId: 'stretch-adductor-frog-rock',
+            sets: 2,
+            durationSec: 45,
+            notes: 'Decompress inner thighs & hip capsules',
+          },
+          {
+            exerciseId: 'stretch-couch',
+            sets: 2,
+            durationSec: 45,
+            notes: '45s per side — lengthen tight hip flexors',
+          },
+          {
+            exerciseId: 'stretch-downward-dog-calf',
+            sets: 2,
+            durationSec: 45,
+            notes: 'Flush calves, Achilles & lats',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const WORKOUT_CULT_PROGRAMS: CultProgram[] = CULT_PROGRAMS.filter(
   (p) => p.category !== 'mobility',
 );
 
-export const COOLDOWN_CULT_PROGRAMS: CultProgram[] = CULT_PROGRAMS.filter(
-  (p) => p.category === 'mobility',
+export const WARMUP_CULT_PROGRAMS: CultProgram[] = CULT_PROGRAMS.filter(
+  (p) => p.category === 'mobility' && p.phase === 'warmup',
 );
+
+export const COOLDOWN_CULT_PROGRAMS: CultProgram[] = CULT_PROGRAMS.filter(
+  (p) => p.category === 'mobility' && p.phase !== 'warmup',
+);
+
+export function getOrderedMobilityPrograms(
+  programs: CultProgram[],
+  discipline?: DisciplineId,
+): CultProgram[] {
+  if (!discipline || discipline === 'general') return programs;
+  return [...programs].sort((a, b) => {
+    const aMatch = a.discipline === discipline ? 0 : 1;
+    const bMatch = b.discipline === discipline ? 0 : 1;
+    return aMatch - bMatch;
+  });
+}
 
 export function getCultProgramById(id: string): CultProgram | undefined {
   return CULT_PROGRAMS.find((p) => p.id === id);
@@ -522,19 +953,46 @@ export function buildPlannedWorkoutFromCult(
   workoutIndex = 0,
   exercises: Exercise[],
   profile: Profile,
+  nowMs = Date.now(),
 ): PlannedWorkout {
   const workout = program.workouts[workoutIndex] ?? program.workouts[0];
   const exerciseMap = new Map(exercises.map((e) => [e.id, e]));
+  const matGuard = evaluateMatDayGuard(profile, nowMs);
 
-  const items = workout.targets.map((target) => {
-    const ex = exerciseMap.get(target.exerciseId) ?? {
+  const resolvedTargets = workout.targets.map((target) => {
+    const rawEx = exerciseMap.get(target.exerciseId) ?? {
       id: target.exerciseId,
       name: target.exerciseId,
       primaryMuscles: [],
-      equipment: target.exerciseId.startsWith('kb-') ? 'kettlebell' : 'bodyweight',
-      trackingType: target.durationSec !== undefined ? 'duration' : 'reps',
+      equipment: target.exerciseId.startsWith('kb-')
+        ? ('kettlebell' as const)
+        : target.exerciseId.startsWith('grip-')
+          ? ('hand_gripper' as const)
+          : target.exerciseId.startsWith('ring-')
+            ? ('rings' as const)
+            : ('bodyweight' as const),
+      trackingType: target.durationSec !== undefined ? ('duration' as const) : ('reps' as const),
     };
+    if (isExerciseGuarded(rawEx, matGuard)) {
+      const subId = matGuard.substitutes.find((id) => exerciseMap.has(id));
+      const subEx = subId ? exerciseMap.get(subId) : undefined;
+      if (subEx) {
+        return {
+          target: {
+            ...target,
+            exerciseId: subEx.id,
+            durationSec: subEx.trackingType === 'duration' ? 40 : undefined,
+            reps: subEx.trackingType === 'reps' ? 10 : undefined,
+            notes: `${matGuard.label ?? 'MAT-DAY GUARD'} (swapped ${rawEx.name})`,
+          },
+          ex: subEx,
+        };
+      }
+    }
+    return { target, ex: rawEx };
+  });
 
+  const items = resolvedTargets.map(({ target, ex }) => {
     const isDuration = ex.trackingType === 'duration' || target.durationSec !== undefined;
     const defaultWeight =
       ex.equipment === 'kettlebell'
@@ -567,7 +1025,9 @@ export function buildPlannedWorkoutFromCult(
     title: `${program.name} · ${workout.title}`,
     variantLabel: workout.title,
     adaptationMode: 'standard',
-    reasonChip: `${program.cultOrigin.toUpperCase()} // ${workout.subtitle}`,
+    reasonChip: `${program.cultOrigin.toUpperCase()} // ${workout.subtitle}${matGuard.active && matGuard.label ? ` // ${matGuard.label}` : ''}`,
+    matGuardActive: matGuard.active,
+    matGuardLabel: matGuard.label,
     items,
   };
 }

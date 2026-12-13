@@ -128,6 +128,7 @@ export interface SessionState {
       lastWorkingSets?: SetRecord[] | null;
     },
   ) => Entry;
+  prependWarmupWorkout: (workout: ProgramWorkout, exercises: Exercise[]) => void;
   removeExerciseEntry: (entryId: string) => void;
   applySuggestionToEntry: (entryId: string, suggestion: Suggestion) => void;
   addSet: (entryId: string, exercise?: Exercise) => void;
@@ -364,6 +365,51 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     }
 
     return newEntry;
+  },
+
+  prependWarmupWorkout: (workout, exercises) => {
+    const current = get().activeSession ?? get().startSession();
+    const existingIds = new Set(current.entries.map((e) => e.exerciseId));
+    const exMap = new Map(exercises.map((e) => [e.id, e]));
+    const fixedKb = useProfileStore.getState().profile.fixedKettlebellWeight ?? 16;
+    const repMin = useProfileStore.getState().profile.repRange.min;
+
+    const warmupEntries: Entry[] = [];
+    for (const target of workout.targets) {
+      if (existingIds.has(target.exerciseId)) continue;
+      const ex = exMap.get(target.exerciseId);
+      if (!ex) continue;
+      const isDuration = ex.trackingType === 'duration' || target.durationSec !== undefined;
+      const sets: SetRecord[] = Array.from({ length: target.sets }, () => ({
+        id: nextUid('set'),
+        ...(isDuration
+          ? { durationSec: target.durationSec ?? 45 }
+          : {
+              reps: target.reps ?? repMin,
+              weight: ex.equipment === 'kettlebell' ? fixedKb : 0,
+            }),
+        completed: false,
+        isWarmup: true,
+      }));
+      warmupEntries.push({
+        id: nextUid('entry'),
+        exerciseId: ex.id,
+        position: warmupEntries.length,
+        notes: target.notes,
+        sets,
+      });
+      existingIds.add(target.exerciseId);
+    }
+
+    if (warmupEntries.length === 0) return;
+
+    const mergedEntries = [...warmupEntries, ...current.entries].map((e, idx) => ({
+      ...e,
+      position: idx,
+    }));
+    const updated: Session = { ...current, entries: mergedEntries };
+    set({ activeSession: updated });
+    tryPersistSessionToDb(updated);
   },
 
   removeExerciseEntry: (entryId) => {

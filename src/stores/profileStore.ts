@@ -4,6 +4,7 @@ import { createJSONStorage, persist, StateStorage } from 'zustand/middleware';
 import { getTrainerById, isTrainerUnlocked } from '../engine/trainers';
 import { LedgerReplayReport, reconcileProfileWithLedger } from '../engine/vault';
 import {
+  DisciplineId,
   Equipment,
   Goal,
   Profile,
@@ -55,6 +56,8 @@ export const DEFAULT_PROFILE: Profile = {
   weeklyTargetDays: 4,
   targetDuration: 'standard',
   claimedRewardIds: [],
+  activeDiscipline: 'general',
+  matDays: [],
 };
 
 interface ProfileState {
@@ -67,6 +70,8 @@ interface ProfileState {
   setFixedKettlebellWeight: (weight: number) => void;
   setWeeklyTargetDays: (days: number) => void;
   setTargetDuration: (duration: SessionDuration) => void;
+  setActiveDiscipline: (discipline: DisciplineId) => void;
+  toggleMatDay: (weekday: number) => void;
   toggleEquipment: (equipment: Equipment) => void;
   addCreds: (amount: number) => void;
   claimReward: (claimId: string, amount: number) => boolean;
@@ -153,6 +158,22 @@ export const useProfileStore = create<ProfileState>()(
         set((state) => ({
           profile: { ...state.profile, targetDuration },
         })),
+      setActiveDiscipline: (activeDiscipline) =>
+        set((state) => ({
+          profile: { ...state.profile, activeDiscipline },
+        })),
+      toggleMatDay: (weekday) =>
+        set((state) => {
+          if (weekday < 0 || weekday > 6) return state;
+          const current = state.profile.matDays ?? [];
+          const exists = current.includes(weekday);
+          const next = exists
+            ? current.filter((d) => d !== weekday)
+            : [...current, weekday].sort((a, b) => a - b);
+          return {
+            profile: { ...state.profile, matDays: next },
+          };
+        }),
       toggleEquipment: (equipment) =>
         set((state) => {
           const current = state.profile.availableEquipment;

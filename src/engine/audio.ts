@@ -100,6 +100,37 @@ export const TRAINER_VOICE_PROFILES: Record<TrainerId, TrainerVoiceProfile> = {
       session_finish: ['Resonance complete. Brilliant form.', 'Your aura is locked in.'],
     },
   },
+  'human-adept-m': {
+    pitch: 0.86,
+    rate: 0.94,
+    gender: 'male',
+    quips: {
+      rest_done: ['Breathe low. Step onto the mat.', 'Kuzushi ready. Keep your shoulders packed.'],
+      interval_work: ['Sink the stance! Grip with ring and pinky!', 'Drive through the hips!'],
+      interval_rest: ['Shake out the forearms. Stay loose.', 'Quiet breath. Guard your energy.'],
+      session_finish: [
+        'Rei. Clean armor built for the tatami.',
+        'Tendons primed, grip fresh. Good session.',
+      ],
+    },
+  },
+  'human-adept-f': {
+    pitch: 1.22,
+    rate: 0.98,
+    gender: 'female',
+    quips: {
+      rest_done: ['Tuck the chin. Ready for the next round.', 'Balance centered. Let us move.'],
+      interval_work: [
+        'Stay light on the toes! Smooth transition!',
+        'Crisp posture, zero stiffness!',
+      ],
+      interval_rest: ['Soften the shoulders. Breathe steady.', 'Reset your stance, recover clean.'],
+      session_finish: [
+        'Ukemi sharp, joints bulletproof. Well trained.',
+        'Clean mat-prep run. See you on the tatami.',
+      ],
+    },
+  },
 };
 
 type DuckHandler = (ducked: boolean) => void;

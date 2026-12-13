@@ -291,6 +291,34 @@ describe('M3 Session Logger, Rest Timer, Home Resume & Session Store', () => {
       fireEvent.press(screen.getByTestId('skip-cooldown-btn'));
       expect(screen.queryByTestId('session-cooldown-box')).toBeNull();
     });
+
+    it('offers optional PRE-FLEX warmup primers and prepends warmup sets ahead of existing entries', () => {
+      const kbSwing = DEFAULT_SEED_EXERCISES.find((e) => e.id === 'kb-swing-two-hand')!;
+      act(() => {
+        useSessionStore.getState().startSession('session-warmup-test');
+        useSessionStore.getState().addExerciseEntry(kbSwing);
+      });
+
+      render(<SessionLoggerScreen sessionId="session-warmup-test" />);
+
+      expect(screen.getByTestId('session-warmup-box')).toBeTruthy();
+      expect(screen.getByTestId('add-warmup-judo-pre-primer')).toBeTruthy();
+
+      fireEvent.press(screen.getByTestId('add-warmup-judo-pre-primer'));
+      const entries = useSessionStore.getState().activeSession?.entries ?? [];
+      expect(entries[0].exerciseId).toBe('stretch-neck-cars-tuck');
+      expect(entries[0].sets.every((s) => s.isWarmup)).toBe(true);
+      expect(entries[entries.length - 1].exerciseId).toBe('kb-swing-two-hand');
+      expect(screen.queryByTestId('session-warmup-box')).toBeNull();
+    });
+
+    it('allows skipping the optional PRE-FLEX warmup box', () => {
+      render(<SessionLoggerScreen sessionId="session-warmup-skip" />);
+
+      expect(screen.getByTestId('session-warmup-box')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('skip-warmup-btn'));
+      expect(screen.queryByTestId('session-warmup-box')).toBeNull();
+    });
   });
 
   describe('HomeScreen Resume Banner & Recent Sessions List', () => {

@@ -12,7 +12,12 @@ import { useExerciseStore } from '../../src/stores/exerciseStore';
 import { useRadioStore } from '../../src/stores/radioStore';
 import { formatSuggestionChip, suggestNext } from '../../src/engine/suggest';
 import { formatIntervalTime } from '../../src/engine/intervalTimer';
-import { COOLDOWN_CULT_PROGRAMS, ProgramWorkout } from '../../src/engine/programs';
+import {
+  COOLDOWN_CULT_PROGRAMS,
+  getOrderedMobilityPrograms,
+  ProgramWorkout,
+  WARMUP_CULT_PROGRAMS,
+} from '../../src/engine/programs';
 import {
   formatLastDoneSummary,
   getDefaultRestSeconds,
@@ -32,6 +37,7 @@ export default function SessionLoggerScreen({
   const theme = useAppTheme();
   const ts = useThemeStyles();
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [warmupDismissed, setWarmupDismissed] = useState(false);
   const [cooldownDismissed, setCooldownDismissed] = useState(false);
 
   const profile = useProfileStore((s) => s.profile);
@@ -50,6 +56,7 @@ export default function SessionLoggerScreen({
   const updateSessionName = useSessionStore((s) => s.updateSessionName);
   const getLastWorkingSets = useSessionStore((s) => s.getLastWorkingSets);
   const addExerciseEntry = useSessionStore((s) => s.addExerciseEntry);
+  const prependWarmupWorkout = useSessionStore((s) => s.prependWarmupWorkout);
   const removeExerciseEntry = useSessionStore((s) => s.removeExerciseEntry);
   const applySuggestionToEntry = useSessionStore((s) => s.applySuggestionToEntry);
   const addSet = useSessionStore((s) => s.addSet);
@@ -164,6 +171,11 @@ export default function SessionLoggerScreen({
     setPickerOpen(false);
   };
 
+  const handleAddWarmupWorkout = (workout: ProgramWorkout) => {
+    prependWarmupWorkout(workout, exercises);
+    setWarmupDismissed(true);
+  };
+
   const handleAddCooldownWorkout = (workout: ProgramWorkout) => {
     const existingIds = new Set((activeSession?.entries ?? []).map((e) => e.exerciseId));
     const map = new Map(exercises.map((e) => [e.id, e]));
@@ -200,6 +212,14 @@ export default function SessionLoggerScreen({
 
   const exerciseById = new Map(exercises.map((e) => [e.id, e]));
   const entries = activeSession?.entries ?? [];
+  const orderedWarmupPrograms = getOrderedMobilityPrograms(
+    WARMUP_CULT_PROGRAMS,
+    profile.activeDiscipline,
+  );
+  const orderedCooldownPrograms = getOrderedMobilityPrograms(
+    COOLDOWN_CULT_PROGRAMS,
+    profile.activeDiscipline,
+  );
 
   return (
     <View style={[styles.container, ts.bg]} testID="screen-session-logger">
@@ -447,6 +467,49 @@ export default function SessionLoggerScreen({
       </TouchableOpacity>
 
       <ScrollView style={styles.entriesList} testID="session-entries-list">
+        {!warmupDismissed && (
+          <View testID="session-warmup-box">
+            <CyberpunkCard glow={false} style={styles.cooldownCard}>
+              <View style={styles.cooldownHeader}>
+                <Text style={[styles.cooldownTitle, ts.accent]}>
+                  OPTIONAL PRE-FLEX // DYNAMIC PRIMER
+                </Text>
+                <TouchableOpacity
+                  testID="skip-warmup-btn"
+                  style={[styles.cooldownSkipBtn, { borderColor: theme.colors.border }]}
+                  onPress={() => setWarmupDismissed(true)}
+                >
+                  <Text style={[styles.cooldownSkipText, ts.textMuted]}>SKIP</Text>
+                </TouchableOpacity>
+              </View>
+              <Text style={[styles.cooldownHint, ts.textMuted]}>
+                Prepend a dynamic joint primer (marked warmup) before loading sets, or skip.
+              </Text>
+              {orderedWarmupPrograms.flatMap((prog) =>
+                prog.workouts.map((workout) => (
+                  <TouchableOpacity
+                    key={workout.id}
+                    testID={`add-warmup-${workout.id}`}
+                    style={[
+                      styles.cooldownOptionBtn,
+                      {
+                        borderColor: theme.colors.primary,
+                        backgroundColor: theme.colors.background,
+                      },
+                    ]}
+                    onPress={() => handleAddWarmupWorkout(workout)}
+                  >
+                    <Text style={[styles.cooldownOptionTitle, ts.accent]}>+ {workout.title}</Text>
+                    <Text style={[styles.cooldownOptionSub, ts.textMuted]} numberOfLines={2}>
+                      {workout.subtitle}
+                    </Text>
+                  </TouchableOpacity>
+                )),
+              )}
+            </CyberpunkCard>
+          </View>
+        )}
+
         {entries.length === 0 ? (
           <CyberpunkCard>
             <Text style={[styles.bodyText, ts.textMuted]}>
@@ -726,7 +789,7 @@ export default function SessionLoggerScreen({
                 Select a post-workout cooldown block below, tap + ADD EXERCISE for your own choice,
                 or skip.
               </Text>
-              {COOLDOWN_CULT_PROGRAMS.flatMap((prog) =>
+              {orderedCooldownPrograms.flatMap((prog) =>
                 prog.workouts.map((workout) => (
                   <TouchableOpacity
                     key={workout.id}

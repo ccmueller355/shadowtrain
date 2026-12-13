@@ -69,6 +69,22 @@ All Trainer portraits and Exercise Showcase illustrations share this strict visu
 - **HD Portrait Prompt (`assets/trainers/elf-wraith.webp`)**:
   > Sharp 1024x1024 cyberpunk character portrait of Soren "Wraith" Kael, a lean, shredded male Shadowrun Elf wraith assassin and calisthenics acrobat with pointed elven ears, a matte-black stealth half-mask, and a glowing neon orange (`#ff8c00`) target-reticle eye implant, suspended in a dead-silent Ring L-Sit on glowing cyan (`#00f0ff`) gymnastic rings. Framed by a crisp electric-cyan neon hexagon on a deep matte charcoal (`#14101c`) background.
 
+### 6. `human-adept-m` — Kenji "Kuzushi" Sato (`350 ¥` Creds)
+
+- **Race / Class**: Human Male — Physical Adept & Judo Conditioning Sensei
+- **Specialty**: Judo Prehab, Gi-Grip Armor & Rotational Core (Rings + 12kg KB + Grippers)
+- **Lore**: Late-30s Neo-Tokyo Physical Adept who treats randori longevity as an exact science: tendon armor, ring/gi-grip endurance, and 48h pre-mat forearm protection.
+- **Full-Body Studio Prompt (`assets/trainers/human-adept-m.webp`, `765×1024` 3:4)**:
+  > Photorealistic 3:4 full-body portrait of Kenji "Kuzushi" Sato, a lean, sinewy late-30s East Asian male Shadowrun Physical Adept standing head-to-toe in a gritty underground concrete-and-steel cyberpunk dojo/gym. Wearing a sleek matte-black carbon-weave short-sleeve tactical judo top, dark tactical training pants, wrist/forearm tape, subtle glowing amber (`#ff8c00`) forearm tendon conduits and tiny temple implant, holding a matte-black 12kg cast-iron kettlebell beside suspended black gymnastic rings. Blurred cyan (`#00f0ff`) holographic telemetry and horizontal neon strips behind concrete pillars, 50mm f/1.8 photography, zero text.
+
+### 7. `human-adept-f` — Hana "Ukemi" Takahashi (`350 ¥` Creds)
+
+- **Race / Class**: Human Female — Physical Adept & Mat-Flow Specialist
+- **Specialty**: Ukemi Reflexes, Single-Leg Balance & Joint Durability (Rings + 12kg KB + Floor)
+- **Lore**: Early-30s underground tatami tactician focused on breakfall neck tension, ankle/hamstring sweep resilience, and zero-fatigue mat readiness.
+- **Full-Body Studio Prompt (`assets/trainers/human-adept-f.webp`, `765×1024` 3:4)**:
+  > Photorealistic 3:4 full-body portrait of Hana "Ukemi" Takahashi, an athletic early-30s East Asian female Shadowrun Physical Adept with hair tied back in a clean ponytail, standing head-to-toe in a gritty underground concrete-and-steel cyberpunk dojo/gym. Wearing a fitted dark carbon-weave martial athletic top with subtle amber (`#ff8c00`) piping, black tactical judo pants, mat shoes, subtle cyan (`#00f0ff`) temple neural circuit and amber forearm conduits, gripping a black gymnastic ring beside a matte-black 12kg kettlebell. Blurred cyan holographic telemetry and neon strip lighting in background, 50mm f/1.8 photography, zero text.
+
 ---
 
 ## 3. Specialist Exercise Showcase Mapping (`start` / `end` Poses)

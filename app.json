@@ -3,7 +3,7 @@
     "name": "shadowtrain",
     "slug": "shadowtrain",
     "owner": "aethelred-cybernetics",
-    "version": "0.1.6",
+    "version": "0.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -20,7 +20,7 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.aethelredcybernetics.shadowtrain",
       "softwareKeyboardLayoutMode": "resize",
-      "versionCode": 6
+      "versionCode": 7
     },
     "updates": {
       "enabled": false,

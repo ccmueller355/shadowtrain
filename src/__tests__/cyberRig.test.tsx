@@ -15,7 +15,7 @@ import publicExercises from '../db/seed/public-exercises.json';
 import ExercisesScreen from '../../app/(tabs)/exercises';
 
 describe('M17-A: 2D Cyber-Skeleton Rig & Character Skins', () => {
-  it('resolves all 6 trainer rig skins with distinct head glyphs and palettes', () => {
+  it('resolves all 8 trainer rig skins with distinct head glyphs and palettes', () => {
     const ids: TrainerId[] = [
       'drone-unit-0',
       'orc-merc',
@@ -23,9 +23,11 @@ describe('M17-A: 2D Cyber-Skeleton Rig & Character Skins', () => {
       'human-soldier',
       'elf-wraith',
       'elf-mage',
+      'human-adept-m',
+      'human-adept-f',
     ];
     const headShapes = new Set(ids.map((id) => getRigSkinForTrainer(id).headShape));
-    expect(headShapes.size).toBe(6);
+    expect(headShapes.size).toBe(8);
     expect(getRigSkinForTrainer('unknown-id' as TrainerId)).toEqual(RIG_SKINS['drone-unit-0']);
   });
 
@@ -95,6 +97,8 @@ describe('M17-A: 2D Cyber-Skeleton Rig & Character Skins', () => {
       'human-soldier',
       'elf-wraith',
       'elf-mage',
+      'human-adept-m',
+      'human-adept-f',
     ];
     const poses = [
       RIG_KEYFRAMES['kb-swing-two-hand'].start,
@@ -103,6 +107,8 @@ describe('M17-A: 2D Cyber-Skeleton Rig & Character Skins', () => {
       RIG_KEYFRAMES['stretch-couch'].start,
       RIG_KEYFRAMES['bw-push-up'].start,
       RIG_KEYFRAMES['stretch-90-90-hip'].end,
+      RIG_KEYFRAMES['kb-halo'].start,
+      RIG_KEYFRAMES['bw-squat'].start,
     ];
     trainers.forEach((id, idx) => {
       const { getByTestId } = render(
@@ -117,13 +123,13 @@ describe('M17-A: 2D Cyber-Skeleton Rig & Character Skins', () => {
     });
   });
 
-  it('covers all 50 seeded exercises and maps primaryMuscles to limb segments', () => {
+  it('covers all 63 seeded exercises and maps primaryMuscles to limb segments', () => {
     const allSeeded = [...coreKitExercises, ...publicExercises] as {
       id: string;
       equipment: 'kettlebell';
       category: 'hinge';
     }[];
-    expect(allSeeded).toHaveLength(50);
+    expect(allSeeded).toHaveLength(63);
     for (const ex of allSeeded) {
       const kf = getRigKeyframesForExercise(ex);
       expect(kf.start.head).toBeDefined();

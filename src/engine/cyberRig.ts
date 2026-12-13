@@ -647,11 +647,26 @@ const RIG_ALIASES: Record<string, string> = {
   'cable-lat-pulldown': 'ring-pull-up',
   'machine-leg-press': 'bw-squat',
   'bands-pull-apart': 'stretch-pec-doorway',
+  'ring-dead-hang-scap-pull': 'ring-pull-up',
+  'kb-split-squat-pass': 'bw-pistol-squat',
+  'kb-single-leg-rdl': 'barbell-deadlift',
+  'bw-shrimping-ukemi': 'kb-turkish-get-up',
+  'kb-plank-pull-through': 'bw-plank',
+  'grip-eccentric-negative': 'grip-crush-rep',
+  'bw-single-leg-calf-raise': 'bw-squat',
+  'bw-technical-stand-up': 'kb-turkish-get-up',
+  'ring-towel-row': 'ring-pull-up',
+  'stretch-neck-cars-tuck': 'stretch-thoracic-open',
+  'stretch-forearm-wrist-release': 'grip-crush-rep',
+  'stretch-shoulder-cars': 'stretch-pec-doorway',
+  'stretch-adductor-frog-rock': 'stretch-90-90-hip',
 };
 
 const MUSCLE_TO_SEGMENTS: Record<string, number[]> = {
   core: [0],
   abs: [0],
+  obliques: [0],
+  neck: [0, 1],
   lower_back: [0],
   chest: [1, 2, 4],
   shoulders: [1, 2, 4],
@@ -660,11 +675,14 @@ const MUSCLE_TO_SEGMENTS: Record<string, number[]> = {
   biceps: [2, 3, 4, 5],
   triceps: [2, 3, 4, 5],
   forearms: [3, 5],
+  grip: [3, 5],
   quads: [6, 7, 8, 9],
   hamstrings: [6, 7, 8, 9],
   glutes: [6, 8],
   hips: [6, 8],
+  adductors: [6, 8],
   calves: [7, 9],
+  ankles: [7, 9],
 };
 
 /** Return SVG limb segment indices (`0..9`) matching an exercise's `primaryMuscles`. */
