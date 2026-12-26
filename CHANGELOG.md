@@ -1,3 +1,12 @@
+## v0.2.1 — 2026-12-26
+
+### Changed
+
+- **Dependencies (Dependabot & Expo SDK 58)**:
+  - Bumped `mermaid` (`^12.3.0` → `^12.4.1`), `test-renderer` (`^1.3.1` → `^1.3.3`), `@babel/eslint-parser` (`^8.1.2` → `^8.1.7`), `expo-sharing` (`~58.0.22` → `~58.0.24`), and `@react-navigation/native` (`^7.5.2` → `^7.5.3`) (#66, #67, #68, #69, #70).
+  - Applied Expo SDK 58 patch updates for `expo-sqlite` (`~58.0.19` → `~58.0.20`) and `react-native-worklets` (`0.13.0` → `0.13.3`) to satisfy `expo-doctor`.
+  - Bumped Android `versionCode` to `8`.
+
 ## v0.2.0 — 2026-12-13
 
 ### Added
